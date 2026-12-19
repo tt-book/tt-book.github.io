@@ -167,7 +167,10 @@
       gap: 8px;
     }
     .btn {
-      display: inline-block;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
       flex: 1;
       padding: 10px 14px;
       font-size: 13px;
@@ -176,6 +179,11 @@
       border-radius: 8px;
       text-decoration: none;
       transition: all 0.15s;
+    }
+    .btn__yt {
+      flex: none;
+      width: 18px;
+      height: 13px;
     }
     .btn-primary {
       background: var(--accent);
@@ -471,7 +479,7 @@
             </div>
             <p class="note">${item.note}</p>
             <div class="actions">
-              <a class="btn btn-primary" href="${item.reviewUrl}" target="_blank" rel="noopener">Search related videos →</a>
+              <a class="btn btn-primary" href="${item.reviewUrl}" target="_blank" rel="noopener" aria-label="Search related videos on YouTube"><svg class="btn__yt" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0000"/><path d="M11.2 5.8v8.4l7.2-4.2z" fill="#fff"/></svg><span>Search related videos →</span></a>
             </div>
           </article>
         `;
