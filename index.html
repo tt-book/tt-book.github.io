@@ -218,11 +218,11 @@
     <header>
       <div class="badge">Community Curated Index · Unofficial Reference</div>
       <h1>Table Tennis Setup &amp; Code Lookup</h1>
-      <p class="subtitle">Enter the clip code from the video corner (e.g. <code>042</code>, <code>ClipA</code>) or a blade/rubber name to view full specs and links.</p>
+      <p class="subtitle">Enter a setup number (e.g. <code>#01</code>), player, or blade/rubber name to view full specs and links.</p>
     </header>
 
     <div class="search-box">
-      <input id="searchInput" type="search" placeholder="Search code / blade / rubber (e.g. 042, Fan Zhendong, D09C)..." autocomplete="off" />
+      <input id="searchInput" type="search" placeholder="Search player / blade / rubber (e.g. Fan Zhendong, Viscaria, D09C)..." autocomplete="off" />
     </div>
 
     <div class="quick-links">
@@ -245,28 +245,172 @@
 
     const SETUPS = [
       {
-        code: "ClipA #042",
-        id: "042",
-        channel: "ClipA",
-        title: "Fan Zhendong ALC Classic Setup",
+        code: "MyGear #01",
+        id: "sora-matsushima",
+        channel: "MyGear.Top",
+        title: "Sora Matsushima's setup",
         blade: "Butterfly Fan Zhendong ALC",
         fh: "Butterfly Dignics 09C",
-        bh: "Butterfly Tenergy 05",
-        note: "High-spin tacky forehand paired with a crisp, forgiving backhand. Great for close-to-mid-distance looping.",
-        targetPath: "/setups", // Path on mygear.top
-        reviewUrl: "https://www.youtube.com/results?search_query=Fan+Zhendong+ALC+D09C+T05+review"
+        bh: "Butterfly ZYRE-03",
+        note: "Blade $159 · FH $73 · BH $88",
+        targetPath: "/#gear",
+        reviewUrl: "https://www.youtube.com/results?search_query=Sora+Matsushima+table+tennis+setup"
       },
       {
-        code: "ClipB #019",
-        id: "019",
-        channel: "ClipB",
-        title: "Butterfly Viscaria Balanced Match Setup",
-        blade: "Butterfly Viscaria",
+        code: "MyGear #02",
+        id: "wang-chuqin",
+        channel: "MyGear.Top",
+        title: "Wang Chuqin's setup",
+        blade: "DHS Q968",
+        fh: "DHS Hurricane 3 National",
+        bh: "DHS Hurricane 8",
+        note: "Blade $320 · FH $50 · BH $26",
+        targetPath: "/#gear",
+        reviewUrl: "https://www.youtube.com/results?search_query=Wang+Chuqin+table+tennis+setup"
+      },
+      {
+        code: "MyGear #03",
+        id: "tomokazu-harimoto",
+        channel: "MyGear.Top",
+        title: "Tomokazu Harimoto's setup",
+        blade: "Butterfly Harimoto Innerforce Super ALC",
+        fh: "Butterfly ZYRE-03",
+        bh: "Butterfly ZYRE-03",
+        note: "Blade $168 · Rubber $88 (both sides)",
+        targetPath: "/#gear",
+        reviewUrl: "https://www.youtube.com/results?search_query=Tomokazu+Harimoto+table+tennis+setup"
+      },
+      {
+        code: "MyGear #04",
+        id: "dang-qiu",
+        channel: "MyGear.Top",
+        title: "Dang Qiu's setup",
+        blade: "Butterfly Timo Boll ALC",
+        fh: "Butterfly Dignics 09C",
+        bh: "Butterfly Dignics 09C",
+        note: "Blade $133 · Rubber $73 (both sides)",
+        targetPath: "/#gear",
+        reviewUrl: "https://www.youtube.com/results?search_query=Dang+Qiu+table+tennis+setup"
+      },
+      {
+        code: "MyGear #05",
+        id: "patrick-franziska",
+        channel: "MyGear.Top",
+        title: "Patrick Franziska's setup",
+        blade: "Butterfly Franziska Innerforce ZLC",
+        fh: "Butterfly ZYRE-03",
+        bh: "Butterfly Dignics 09C",
+        note: "Blade $216 · FH $88 · BH $73",
+        targetPath: "/#gear",
+        reviewUrl: "https://www.youtube.com/results?search_query=Patrick+Franziska+table+tennis+setup"
+      },
+      {
+        code: "MyGear #06",
+        id: "felix-lebrun",
+        channel: "MyGear.Top",
+        title: "Félix Lebrun's setup",
+        blade: "Tibhar Félix Lebrun Hyper Carbon",
+        fh: "Tibhar Hybrid K3 Pro",
+        bh: "Tibhar Hybrid K3 Pro",
+        note: "Blade $139 · Rubber $59 (both sides)",
+        targetPath: "/#gear",
+        reviewUrl: "https://www.youtube.com/results?search_query=F%C3%A9lix+Lebrun+table+tennis+setup"
+      },
+      {
+        code: "MyGear #07",
+        id: "lin-yun-ju",
+        channel: "MyGear.Top",
+        title: "Lin Yun-Ju's setup",
+        blade: "Butterfly Viscaria Super ALC",
+        fh: "Butterfly ZYRE-03",
+        bh: "Butterfly Dignics 05",
+        note: "Blade $208 · FH $88 · BH $68",
+        targetPath: "/#gear",
+        reviewUrl: "https://www.youtube.com/results?search_query=Lin+Yun-Ju+table+tennis+setup"
+      },
+      {
+        code: "MyGear #08",
+        id: "truls-moregardh",
+        channel: "MyGear.Top",
+        title: "Truls Möregårdh's setup",
+        blade: "STIGA Cybershape Carbon",
+        fh: "STIGA Helix Platinum XH",
+        bh: "STIGA Helix Platinum XH",
+        note: "Blade $232 · Rubber $65 (both sides)",
+        targetPath: "/#gear",
+        reviewUrl: "https://www.youtube.com/results?search_query=Truls+M%C3%B6reg%C3%A5rdh+table+tennis+setup"
+      },
+      {
+        code: "MyGear #09",
+        id: "hugo-calderano",
+        channel: "MyGear.Top",
+        title: "Hugo Calderano's setup",
+        blade: "XIOM Hugo Hyper Axylium",
+        fh: "Joola Trinity Charged",
+        bh: "Joola Trinity Dynamic",
+        note: "Blade price on request · FH $62 · BH $62",
+        targetPath: "/#gear",
+        reviewUrl: "https://www.youtube.com/results?search_query=Hugo+Calderano+table+tennis+setup"
+      },
+      {
+        code: "MyGear #10",
+        id: "lin-shidong",
+        channel: "MyGear.Top",
+        title: "Lin Shidong's setup",
+        blade: "Butterfly Viscaria Golden",
         fh: "DHS Hurricane 3 Neo",
-        bh: "Butterfly Tenergy 05",
-        note: "Classic ALC feel with high consistency, ideal for continuous looping and controlled counter-attacks.",
-        targetPath: "/setups",
-        reviewUrl: "https://www.youtube.com/results?search_query=Viscaria+Hurricane+3+Neo+review"
+        bh: "Butterfly Dignics 09C",
+        note: "Blade price on request · FH $21 · BH $73",
+        targetPath: "/#gear",
+        reviewUrl: "https://www.youtube.com/results?search_query=Lin+Shidong+table+tennis+setup"
+      },
+      {
+        code: "MyGear #11",
+        id: "fan-zhendong",
+        channel: "MyGear.Top",
+        title: "Fan Zhendong's setup",
+        blade: "Butterfly Fan Zhendong ALC",
+        fh: "DHS Hurricane 3 National",
+        bh: "Butterfly Dignics 09C",
+        note: "Blade $159 · FH $50 · BH $73",
+        targetPath: "/#gear",
+        reviewUrl: "https://www.youtube.com/results?search_query=Fan+Zhendong+table+tennis+setup"
+      },
+      {
+        code: "MyGear #12",
+        id: "zhou-qihao",
+        channel: "MyGear.Top",
+        title: "Zhou Qihao's setup",
+        blade: "Double Fish Zhou Qihao Project Z",
+        fh: "DHS Neo Hurricane 3 National",
+        bh: "Butterfly Dignics 09C",
+        note: "Blade $99 · FH $50 · BH $73",
+        targetPath: "/#gear",
+        reviewUrl: "https://www.youtube.com/results?search_query=Zhou+Qihao+table+tennis+setup"
+      },
+      {
+        code: "MyGear #13",
+        id: "wen-ruibo",
+        channel: "MyGear.Top",
+        title: "Wen Ruibo's setup",
+        blade: "Stiga Luma Hybrid Carbon",
+        fh: "DHS Neo Hurricane 3 National",
+        bh: "Stiga DNA Hybrid XH",
+        note: "Blade $150 · FH $50 · BH $38",
+        targetPath: "/#gear",
+        reviewUrl: "https://www.youtube.com/results?search_query=Wen+Ruibo+table+tennis+setup"
+      },
+      {
+        code: "MyGear #14",
+        id: "li-tianyang",
+        channel: "MyGear.Top",
+        title: "Li Tianyang's setup",
+        blade: "DHS Classic 08X",
+        fh: "DHS Neo Hurricane 3 National",
+        bh: "Friendship 729 802-40",
+        note: "Blade $50 · FH $50 · BH $19",
+        targetPath: "/#gear",
+        reviewUrl: "https://www.youtube.com/results?search_query=Li+Tianyang+table+tennis+setup"
       }
     ];
     // ===============================================================
@@ -315,10 +459,10 @@
 
       countEl.textContent = q
         ? `${filtered.length} matching result${filtered.length === 1 ? "" : "s"}`
-        : `All Indexed Setups (\${SETUPS.length} total)`;
+        : `All Indexed Setups (${SETUPS.length} total)`;
 
       if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="empty">No setups found for "\${filterText}". Try another code or clear the search box.</div>`;
+        listEl.innerHTML = `<div class="empty">No setups found for "${filterText}". Try another code or clear the search box.</div>`;
         return;
       }
 
@@ -331,19 +475,19 @@
         return `
           <article class="card ${isHit ? "highlight" : ""}" id="${item.id}">
             <div class="card-top">
-              <span class="code">\${item.code}</span>
-              <span class="channel-tag">Source: \${item.channel}</span>
+              <span class="code">${item.code}</span>
+              <span class="channel-tag">Source: ${item.channel}</span>
             </div>
-            <h2 class="setup-title">\${item.title}</h2>
+            <h2 class="setup-title">${item.title}</h2>
             <div class="specs">
-              <span class="spec-pill">Blade: \${item.blade}</span>
-              <span class="spec-pill">FH: \${item.fh}</span>
-              <span class="spec-pill">BH: \${item.bh}</span>
+              <span class="spec-pill">Blade: ${item.blade}</span>
+              <span class="spec-pill">FH: ${item.fh}</span>
+              <span class="spec-pill">BH: ${item.bh}</span>
             </div>
-            <p class="note">\${item.note}</p>
+            <p class="note">${item.note}</p>
             <div class="actions">
-              <a class="btn btn-primary" href="\${shopUrl}" target="_blank" rel="noopener">View Price &amp; Specs →</a>
-              <a class="btn btn-secondary" href="\${item.reviewUrl}" target="_blank" rel="noopener">Reviews</a>
+              <a class="btn btn-primary" href="${shopUrl}" target="_blank" rel="noopener">View Price &amp; Specs →</a>
+              <a class="btn btn-secondary" href="${item.reviewUrl}" target="_blank" rel="noopener">Reviews</a>
             </div>
           </article>
         `;
