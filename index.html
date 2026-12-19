@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Keep this buffer page out of search engines to protect the main domain -->
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Community Racket Index · Table Tennis Setup Lookup</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #18181b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #0f172a;
+      --accent-hover: #2563eb;
+      --highlight: #fef9c3;
+      --highlight-border: #eab308;
+      --tag-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px 16px 60px;
+    }
+    header {
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--muted);
+      background: #e2e8f0;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .search-box {
+      position: sticky;
+      top: 10px;
+      z-index: 10;
+      margin-bottom: 18px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 15px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-box input:focus {
+      border-color: var(--accent-hover);
+    }
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .quick-link {
+      display: block;
+      text-align: center;
+      padding: 10px 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+    .quick-link:hover {
+      border-color: var(--accent-hover);
+      color: var(--accent-hover);
+    }
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 20px 0 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: all 0.2s;
+    }
+    .card.highlight {
+      background: var(--highlight);
+      border-color: var(--highlight-border);
+      box-shadow: 0 6px 18px rgba(234, 179, 8, 0.16);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--accent);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .channel-tag {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .setup-title {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .spec-pill {
+      font-size: 12px;
+      background: var(--tag-bg);
+      padding: 3px 8px;
+      border-radius: 6px;
+      color: #334155;
+    }
+    .note {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: #475569;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+    .btn-secondary {
+      background: var(--tag-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      border-color: #cbd5e1;
+    }
+    .empty {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      font-size: 14px;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+    footer {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+    @media (max-width: 480px) {
+      .quick-links { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Community Curated Index · Unofficial Reference</div>
+      <h1>Table Tennis Setup &amp; Code Lookup</h1>
+      <p class="subtitle">Enter the clip code from the video corner (e.g. <code>042</code>, <code>ClipA</code>) or a blade/rubber name to view full specs and links.</p>
+    </header>
+
+    <div class="search-box">
+      <input id="searchInput" type="search" placeholder="Search code / blade / rubber (e.g. 042, Fan Zhendong, D09C)..." autocomplete="off" />
+    </div>
+
+    <div class="quick-links">
+      <a id="priceHubLink" class="quick-link" href="#" target="_blank" rel="noopener">💰 Prices &amp; Setup Finder</a>
+      <a class="quick-link" href="https://www.tabletennisdaily.com/forum/" target="_blank" rel="noopener">📚 Gear Reviews</a>
+      <a class="quick-link" href="https://www.youtube.com/results?search_query=table+tennis+technique+tutorial" target="_blank" rel="noopener">🏓 Technique Guides</a>
+    </div>
+
+    <div class="section-title" id="resultCount">All Indexed Setups</div>
+    <div id="list"></div>
+
+    <footer>
+      This page is an independent community archive for curated racket assembly clips and equipment specs. Not affiliated with any official brand.
+    </footer>
+  </div>
+
+  <script>
+    // ====== Add a new entry here whenever you post a new clip ======
+    const TARGET_DOMAIN = "https://mygear.top"; // Your main storefront domain
+
+    const SETUPS = [
+      {
+        code: "ClipA #042",
+        id: "042",
+        channel: "ClipA",
+        title: "Fan Zhendong ALC Classic Setup",
+        blade: "Butterfly Fan Zhendong ALC",
+        fh: "Butterfly Dignics 09C",
+        bh: "Butterfly Tenergy 05",
+        note: "High-spin tacky forehand paired with a crisp, forgiving backhand. Great for close-to-mid-distance looping.",
+        targetPath: "/setups", // Path on mygear.top
+        reviewUrl: "https://www.youtube.com/results?search_query=Fan+Zhendong+ALC+D09C+T05+review"
+      },
+      {
+        code: "ClipB #019",
+        id: "019",
+        channel: "ClipB",
+        title: "Butterfly Viscaria Balanced Match Setup",
+        blade: "Butterfly Viscaria",
+        fh: "DHS Hurricane 3 Neo",
+        bh: "Butterfly Tenergy 05",
+        note: "Classic ALC feel with high consistency, ideal for continuous looping and controlled counter-attacks.",
+        targetPath: "/setups",
+        reviewUrl: "https://www.youtube.com/results?search_query=Viscaria+Hurricane+3+Neo+review"
+      }
+    ];
+    // ===============================================================
+
+    // Capture incoming UTM parameters for clean channel attribution
+    const params = new URLSearchParams(window.location.search);
+    const incomingSource = params.get("utm_source") || "yt_hub";
+    const incomingMedium = params.get("utm_medium") || "curated";
+    const incomingCampaign = params.get("utm_campaign") || "glue_index";
+
+    function buildTrackedUrl(path, contentCode) {
+      const url = new URL(path, TARGET_DOMAIN);
+      url.searchParams.set("utm_source", incomingSource);
+      url.searchParams.set("utm_medium", incomingMedium);
+      url.searchParams.set("utm_campaign", incomingCampaign);
+      if (contentCode) {
+        url.searchParams.set("utm_content", contentCode);
+      }
+      return url.toString();
+    }
+
+    // Attach UTM parameters to the top price hub link
+    document.getElementById("priceHubLink").href = buildTrackedUrl("/setups", "hub_top_btn");
+
+    const listEl = document.getElementById("list");
+    const countEl = document.getElementById("resultCount");
+    const inputEl = document.getElementById("searchInput");
+
+    function getHashCode() {
+      const fromQuery = params.get("code");
+      const fromHash = window.location.hash.replace("#", "");
+      return (fromQuery || fromHash || "").trim().toLowerCase();
+    }
+
+    function render(filterText = "") {
+      const q = filterText.trim().toLowerCase();
+      const activeCode = getHashCode();
+
+      const filtered = SETUPS.filter(item => {
+        if (!q) return true;
+        return [item.code, item.id, item.title, item.blade, item.fh, item.bh, item.note]
+          .join(" ")
+          .toLowerCase()
+          .includes(q);
+      });
+
+      countEl.textContent = q
+        ? `${filtered.length} matching result${filtered.length === 1 ? "" : "s"}`
+        : `All Indexed Setups (\${SETUPS.length} total)`;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty">No setups found for "\${filterText}". Try another code or clear the search box.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => {
+        const isHit = activeCode && (
+          item.id.toLowerCase() === activeCode ||
+          item.code.toLowerCase().includes(activeCode)
+        );
+        const shopUrl = buildTrackedUrl(item.targetPath, item.id);
+        return `
+          <article class="card ${isHit ? "highlight" : ""}" id="${item.id}">
+            <div class="card-top">
+              <span class="code">\${item.code}</span>
+              <span class="channel-tag">Source: \${item.channel}</span>
+            </div>
+            <h2 class="setup-title">\${item.title}</h2>
+            <div class="specs">
+              <span class="spec-pill">Blade: \${item.blade}</span>
+              <span class="spec-pill">FH: \${item.fh}</span>
+              <span class="spec-pill">BH: \${item.bh}</span>
+            </div>
+            <p class="note">\${item.note}</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="\${shopUrl}" target="_blank" rel="noopener">View Price &amp; Specs →</a>
+              <a class="btn btn-secondary" href="\${item.reviewUrl}" target="_blank" rel="noopener">Reviews</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    inputEl.addEventListener("input", e => render(e.target.value));
+    render();
+
+    // Auto-scroll to card if URL contains #042 or ?code=042
+    const initialCode = getHashCode();
+    if (initialCode) {
+      const target = document.getElementById(initialCode);
+      if (target) {
+        setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "center" }), 120);
+      }
+    }
+  </script>
+</body>
+</html>
