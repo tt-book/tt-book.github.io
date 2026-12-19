@@ -164,14 +164,15 @@
     }
     .actions {
       display: flex;
-      flex-wrap: wrap;
       gap: 8px;
     }
     .btn {
       display: inline-block;
-      padding: 8px 14px;
+      flex: 1;
+      padding: 10px 14px;
       font-size: 13px;
       font-weight: 600;
+      text-align: center;
       border-radius: 8px;
       text-decoration: none;
       transition: all 0.15s;
@@ -457,7 +458,6 @@
           item.id.toLowerCase() === activeCode ||
           item.code.toLowerCase().includes(activeCode)
         );
-        const shopUrl = buildTrackedUrl(item.targetPath, item.id);
         return `
           <article class="card ${isHit ? "highlight" : ""}" id="${item.id}">
             <div class="card-top">
@@ -471,8 +471,7 @@
             </div>
             <p class="note">${item.note}</p>
             <div class="actions">
-              <a class="btn btn-primary" href="${shopUrl}" target="_blank" rel="noopener">View Price &amp; Specs →</a>
-              <a class="btn btn-secondary" href="${item.reviewUrl}" target="_blank" rel="noopener">Reviews</a>
+              <a class="btn btn-primary" href="${item.reviewUrl}" target="_blank" rel="noopener">Watch Reviews on YouTube →</a>
             </div>
           </article>
         `;
