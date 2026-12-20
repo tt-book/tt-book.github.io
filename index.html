@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- Keep this buffer page out of search engines to protect the main domain -->
   <meta name="robots" content="noindex, nofollow" />
-  <title>Community Racket Index · Table Tennis Setup Lookup</title>
+  <title>Pro Player Setups · Table Tennis Gear Reference</title>
   <style>
     :root {
       --bg: #f6f7f9;
@@ -17,7 +17,6 @@
       --accent-hover: #2563eb;
       --highlight: #fef9c3;
       --highlight-border: #eab308;
-      --tag-bg: #f1f5f9;
     }
     * { box-sizing: border-box; }
     body {
@@ -33,85 +32,78 @@
       margin: 0 auto;
       padding: 28px 16px 60px;
     }
-    header {
-      margin-bottom: 20px;
-    }
+    header { margin-bottom: 18px; }
     .badge {
       display: inline-block;
-      font-size: 12px;
-      color: var(--muted);
-      background: #e2e8f0;
+      margin-bottom: 10px;
       padding: 3px 10px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      background: #e2e8f0;
+      color: var(--muted);
+      font-size: 12px;
     }
     h1 {
       margin: 0 0 6px;
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 700;
+      letter-spacing: -0.01em;
     }
     .subtitle {
       margin: 0;
-      font-size: 14px;
       color: var(--muted);
+      font-size: 14px;
     }
     .search-box {
       position: sticky;
       top: 10px;
       z-index: 10;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .search-box input {
       width: 100%;
       padding: 12px 16px;
-      font-size: 15px;
       border: 1px solid var(--border);
       border-radius: 12px;
       background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
       outline: none;
       transition: border-color 0.2s;
     }
-    .search-box input:focus {
-      border-color: var(--accent-hover);
-    }
-    .quick-links {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-    .quick-link {
-      display: block;
-      text-align: center;
-      padding: 10px 8px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      text-decoration: none;
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
-      transition: all 0.15s;
-    }
-    .quick-link:hover {
-      border-color: var(--accent-hover);
-      color: var(--accent-hover);
+    .search-box input:focus { border-color: var(--accent-hover); }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+      margin: 0 0 10px;
     }
     .section-title {
-      font-size: 13px;
-      font-weight: 600;
       color: var(--muted);
-      margin: 20px 0 10px;
-      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 600;
       letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .hub-link {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .hub-link:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
     }
     .card {
-      background: var(--card);
+      margin-bottom: 12px;
+      padding: 16px;
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 12px;
+      background: var(--card);
       transition: all 0.2s;
     }
     .card.highlight {
@@ -121,104 +113,87 @@
     }
     .card-top {
       display: flex;
-      justify-content: space-between;
       align-items: center;
       margin-bottom: 8px;
-      gap: 8px;
     }
     .code {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 13px;
       font-weight: 700;
-      background: var(--accent);
-      color: #fff;
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-    .channel-tag {
-      font-size: 12px;
-      color: var(--muted);
     }
     .setup-title {
-      margin: 0 0 8px;
-      font-size: 17px;
+      margin: 0 0 10px;
+      color: var(--text);
+      font-size: 18px;
       font-weight: 700;
+      line-height: 1.35;
     }
-    .specs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 10px;
+    .setup-title__suffix {
+      color: var(--muted);
+      font-weight: 500;
     }
-    .spec-pill {
-      font-size: 12px;
-      background: var(--tag-bg);
-      padding: 3px 8px;
-      border-radius: 6px;
+    .gear {
+      display: grid;
+      gap: 5px;
+      margin: 0 0 12px;
+    }
+    .gear-row {
+      display: grid;
+      grid-template-columns: 46px minmax(0, 1fr);
+      gap: 8px;
+      align-items: baseline;
+      font-size: 13px;
+    }
+    .gear-label {
+      color: #94a3b8;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .gear-value {
       color: #334155;
+      overflow-wrap: anywhere;
     }
     .note {
       margin: 0 0 12px;
+      color: #64748b;
       font-size: 13px;
-      color: #475569;
+      line-height: 1.6;
     }
-    .actions {
-      display: flex;
-      gap: 8px;
-    }
-    .btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      flex: 1;
-      padding: 10px 14px;
-      font-size: 13px;
+    .card-link {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 12.5px;
       font-weight: 600;
-      text-align: center;
-      border-radius: 8px;
       text-decoration: none;
-      transition: all 0.15s;
     }
-    .btn__yt {
-      flex: none;
-      width: 18px;
-      height: 13px;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-    }
-    .btn-primary:hover {
-      background: var(--accent-hover);
-    }
-    .btn-secondary {
-      background: var(--tag-bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-secondary:hover {
-      border-color: #cbd5e1;
+    .card-link:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
     }
     .empty {
-      text-align: center;
       padding: 36px 16px;
-      color: var(--muted);
-      font-size: 14px;
-      background: var(--card);
       border: 1px dashed var(--border);
       border-radius: 12px;
+      background: var(--card);
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
     }
     footer {
       margin-top: 36px;
       padding-top: 16px;
       border-top: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--muted);
+      color: #94a3b8;
+      font-size: 11.5px;
+      line-height: 1.55;
       text-align: center;
-    }
-    @media (max-width: 480px) {
-      .quick-links { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -226,189 +201,198 @@
   <div class="container">
     <header>
       <div class="badge">Community Curated Index · Unofficial Reference</div>
-      <h1>Table Tennis Setup &amp; Code Lookup</h1>
-      <p class="subtitle">Enter a setup number (e.g. <code>#01</code>), player, or blade/rubber name to view full specs and links.</p>
+      <h1>Pro Player Setups</h1>
+      <p class="subtitle">Reference gear profiles of professional table tennis players. Search by player, blade, rubber, or setup code.</p>
     </header>
 
     <div class="search-box">
-      <input id="searchInput" type="search" placeholder="Search player / blade / rubber (e.g. Fan Zhendong, Viscaria, D09C)..." autocomplete="off" />
+      <input id="searchInput" type="search" placeholder="Search player / blade / rubber / #001..." autocomplete="off" aria-label="Search pro player setups" />
     </div>
 
-    <div class="quick-links">
-      <a id="priceHubLink" class="quick-link" href="https://mygear.top/" target="_blank" rel="noopener">💰 Prices &amp; Setup Finder</a>
-      <a class="quick-link" href="https://www.tabletennisdaily.com/forum/" target="_blank" rel="noopener">📚 Gear Reviews</a>
-      <a class="quick-link" href="https://www.youtube.com/results?search_query=table+tennis+technique+tutorial" target="_blank" rel="noopener">🏓 Technique Guides</a>
+    <div class="toolbar">
+      <div class="section-title" id="resultCount">All Setups</div>
+      <a id="priceHubLink" class="hub-link" href="https://mygear.top/" target="_blank" rel="noopener">Prices &amp; Setup Finder →</a>
     </div>
-
-    <div class="section-title" id="resultCount">All Indexed Setups</div>
     <div id="list"></div>
 
     <footer>
-      This page is an independent community archive for curated racket assembly clips and equipment specs. Not affiliated with any official brand.
+      Reference setups based on public gear reports; actual match specs may vary. Not affiliated with any official brand.
     </footer>
   </div>
 
   <script>
-    // ====== Add a new entry here whenever you post a new clip ======
-    const TARGET_DOMAIN = "https://mygear.top"; // Your main storefront domain
+    const TARGET_DOMAIN = "https://mygear.top";
 
     const SETUPS = [
       {
         code: "#001",
         id: "sora-matsushima",
-        title: "Sora Matsushima's setup",
+        player: "Sora Matsushima",
+        title: "Sora Matsushima — Reference Setup",
         blade: "Butterfly Fan Zhendong ALC",
         fh: "Butterfly Dignics 09C",
         bh: "Butterfly ZYRE-03",
         note: "Tacky, high-spin forehand with a crisp, fast backhand on an outer-ALC blade — built for close-to-mid-table looping and quick counter-attacks.",
-        targetPath: "/#gear",
-        reviewUrl: "https://www.youtube.com/results?search_query=Sora+Matsushima+Butterfly+Fan+Zhendong+ALC+setup"
+        aliases: ["Sora Matsushima", "Sora", "Matsushima"],
+        targetPath: "/#gear"
       },
       {
         code: "#002",
         id: "wang-chuqin",
-        title: "Wang Chuqin's setup",
+        player: "Wang Chuqin",
+        title: "Wang Chuqin — Reference Setup",
         blade: "DHS Q968",
         fh: "DHS Hurricane 3 National",
         bh: "DHS Hurricane 8",
         note: "Sticky, heavy-spin forehand and a livelier, easier backhand on an inner-carbon blade — suited to controlled looping, short-game control, and backhand blocks and counters.",
-        targetPath: "/#gear",
-        reviewUrl: "https://www.youtube.com/results?search_query=Wang+Chuqin+DHS+Q968+setup"
+        aliases: ["Wang Chuqin", "WCQ"],
+        targetPath: "/#gear"
       },
       {
         code: "#003",
         id: "tomokazu-harimoto",
-        title: "Tomokazu Harimoto's setup",
+        player: "Tomokazu Harimoto",
+        title: "Tomokazu Harimoto — Reference Setup",
         blade: "Butterfly Harimoto Innerforce Super ALC",
         fh: "Butterfly ZYRE-03",
         bh: "Butterfly ZYRE-03",
         note: "A hard, high-tension setup on an inner-carbon blade — linear power that opens up on full swings, ideal for high-spin drives and fast two-wing attacks.",
-        targetPath: "/#gear",
-        reviewUrl: "https://www.youtube.com/results?search_query=Tomokazu+Harimoto+Butterfly+Harimoto+Innerforce+Super+ALC+setup"
+        aliases: ["Tomokazu Harimoto", "Harimoto", "Tomokazu"],
+        targetPath: "/#gear"
       },
       {
         code: "#004",
         id: "dang-qiu",
-        title: "Dang Qiu's setup",
+        player: "Dang Qiu",
+        title: "Dang Qiu — Reference Setup",
         blade: "Butterfly Timo Boll ALC",
         fh: "Butterfly Dignics 09C",
         bh: "Butterfly Dignics 09C",
         note: "Grippy hybrid rubber on both wings of a penhold blade — strong spin on serve and opening loop, with a direct reverse-backhand attack suited to close-table play.",
-        targetPath: "/#gear",
-        reviewUrl: "https://www.youtube.com/results?search_query=Dang+Qiu+Butterfly+Timo+Boll+ALC+setup"
+        aliases: ["Dang Qiu", "Qiu"],
+        targetPath: "/#gear"
       },
       {
         code: "#005",
         id: "patrick-franziska",
-        title: "Patrick Franziska's setup",
+        player: "Patrick Franziska",
+        title: "Patrick Franziska — Reference Setup",
         blade: "Butterfly Franziska Innerforce ZLC",
         fh: "Butterfly ZYRE-03",
         bh: "Butterfly Dignics 09C",
         note: "Fast, hard-sponge forehand and a tacky high-tension backhand on a soft-feeling ZLC blade — made for powerful first-ball attacks and stable backhand counters.",
-        targetPath: "/#gear",
-        reviewUrl: "https://www.youtube.com/results?search_query=Patrick+Franziska+Butterfly+Franziska+Innerforce+ZLC+setup"
+        aliases: ["Patrick Franziska", "Franziska"],
+        targetPath: "/#gear"
       },
       {
         code: "#006",
         id: "felix-lebrun",
-        title: "Félix Lebrun's setup",
+        player: "Félix Lebrun",
+        title: "Félix Lebrun — Reference Setup",
         blade: "Tibhar Félix Lebrun Hyper Carbon",
         fh: "Tibhar Hybrid K3 Pro",
         bh: "Tibhar Hybrid K3 Pro",
         note: "Hybrid grip and power on both wings of a fast penhold blade — quick serve-and-attack play with a dominant reverse backhand near the table.",
-        targetPath: "/#gear",
-        reviewUrl: "https://www.youtube.com/results?search_query=F%C3%A9lix+Lebrun+Tibhar+F%C3%A9lix+Lebrun+Hyper+Carbon+setup"
+        aliases: ["Félix Lebrun", "Felix Lebrun", "Felix", "Lebrun"],
+        targetPath: "/#gear"
       },
       {
         code: "#007",
         id: "lin-yun-ju",
-        title: "Lin Yun-Ju's setup",
+        player: "Lin Yun-Ju",
+        title: "Lin Yun-Ju — Reference Setup",
         blade: "Butterfly Viscaria Super ALC",
         fh: "Butterfly ZYRE-03",
         bh: "Butterfly Dignics 05",
         note: "Hard, fast forehand paired with a clean, elastic backhand on a firm outer-carbon blade — built for backhand countering and rapid two-wing rallies.",
-        targetPath: "/#gear",
-        reviewUrl: "https://www.youtube.com/results?search_query=Lin+Yun-Ju+Butterfly+Viscaria+Super+ALC+setup"
+        aliases: ["Lin Yun-Ju", "Lin Yun Ju", "Yun-Ju", "LYJ"],
+        targetPath: "/#gear"
       },
       {
         code: "#008",
         id: "truls-moregardh",
-        title: "Truls Möregårdh's setup",
+        player: "Truls Möregårdh",
+        title: "Truls Möregårdh — Reference Setup",
         blade: "STIGA Cybershape Carbon",
         fh: "STIGA Helix Platinum XH",
         bh: "STIGA Helix Platinum XH",
         note: "Extra-hard, high-tension rubber on both sides of a stiff carbon blade — direct, high-speed attacking with strong spin and flat, aggressive counter-hitting.",
-        targetPath: "/#gear",
-        reviewUrl: "https://www.youtube.com/results?search_query=Truls+M%C3%B6reg%C3%A5rdh+STIGA+Cybershape+Carbon+setup"
+        aliases: ["Truls Möregårdh", "Truls Moregardh", "Truls", "Moregardh"],
+        targetPath: "/#gear"
       },
       {
         code: "#009",
         id: "hugo-calderano",
-        title: "Hugo Calderano's setup",
+        player: "Hugo Calderano",
+        title: "Hugo Calderano — Reference Setup",
         blade: "XIOM Hugo Hyper Axylium",
         fh: "Joola Trinity Charged",
         bh: "Joola Trinity Dynamic",
         note: "Powerful, spin-driven forehand combined with a faster, more direct backhand — suited to mid-distance rallies, high-arc topspins, and explosive attacks.",
-        targetPath: "/#gear",
-        reviewUrl: "https://www.youtube.com/results?search_query=Hugo+Calderano+XIOM+Hugo+Hyper+Axylium+setup"
+        aliases: ["Hugo Calderano", "Hugo", "Calderano"],
+        targetPath: "/#gear"
       },
       {
         code: "#010",
         id: "lin-shidong",
-        title: "Lin Shidong's setup",
+        player: "Lin Shidong",
+        title: "Lin Shidong — Reference Setup",
         blade: "Butterfly Viscaria Golden",
         fh: "DHS Hurricane 3 Neo",
         bh: "Butterfly Dignics 09C",
         note: "Tacky Chinese forehand with a mildly tacky hybrid backhand on an outer-ALC blade — spin-loaded openings, short-game control, and quick backhand counters.",
-        targetPath: "/#gear",
-        reviewUrl: "https://www.youtube.com/results?search_query=Lin+Shidong+Butterfly+Viscaria+Golden+setup"
+        aliases: ["Lin Shidong", "Shidong", "LSD"],
+        targetPath: "/#gear"
       },
       {
         code: "#011",
         id: "fan-zhendong",
-        title: "Fan Zhendong's setup",
+        player: "Fan Zhendong",
+        title: "Fan Zhendong — Reference Setup",
         blade: "Butterfly Fan Zhendong ALC",
         fh: "DHS Hurricane 3 National",
         bh: "Butterfly Dignics 09C",
         note: "Heavy-spin tacky forehand and a stable, fast hybrid backhand on an outer-ALC blade — made for controlled attacks from all distances.",
-        targetPath: "/#gear",
-        reviewUrl: "https://www.youtube.com/results?search_query=Fan+Zhendong+Butterfly+Fan+Zhendong+ALC+setup"
+        aliases: ["Fan Zhendong", "FZD"],
+        targetPath: "/#gear"
       },
       {
         code: "#012",
         id: "zhou-qihao",
-        title: "Zhou Qihao's setup",
+        player: "Zhou Qihao",
+        title: "Zhou Qihao — Reference Setup",
         blade: "Double Fish Zhou Qihao Project Z",
         fh: "DHS Neo Hurricane 3 National",
         bh: "Butterfly Dignics 09C",
         note: "Tacky, high-spin forehand and a tacky hybrid backhand on a balanced all-round blade — suited to loop-to-attack play with strong backhand stability.",
-        targetPath: "/#gear",
-        reviewUrl: "https://www.youtube.com/results?search_query=Zhou+Qihao+Double+Fish+Zhou+Qihao+Project+Z+setup"
+        aliases: ["Zhou Qihao", "Qihao"],
+        targetPath: "/#gear"
       },
       {
         code: "#013",
         id: "wen-ruibo",
-        title: "Wen Ruibo's setup",
+        player: "Wen Ruibo",
+        title: "Wen Ruibo — Reference Setup",
         blade: "Stiga Luma Hybrid Carbon",
         fh: "DHS Neo Hurricane 3 National",
         bh: "Stiga DNA Hybrid XH",
         note: "Sticky, controlled forehand and a firm, grippy backhand on a fast hybrid-carbon blade — good for spinny opening loops followed by quick close-to-mid-table attacks.",
-        targetPath: "/#gear",
-        reviewUrl: "https://www.youtube.com/results?search_query=Wen+Ruibo+Stiga+Luma+Hybrid+Carbon+setup"
+        aliases: ["Wen Ruibo", "Ruibo"],
+        targetPath: "/#gear"
       },
       {
         code: "#014",
         id: "li-tianyang",
-        title: "Li Tianyang's setup",
+        player: "Li Tianyang",
+        title: "Li Tianyang — Reference Setup",
         blade: "DHS Classic 08X",
         fh: "DHS Neo Hurricane 3 National",
         bh: "Friendship 729 802-40",
         note: "Tacky, high-spin forehand paired with short-pimple backhand for flat, fast hitting — built for forehand-dominant looping and close-table attacking.",
-        targetPath: "/#gear",
-        reviewUrl: "https://www.youtube.com/results?search_query=Li+Tianyang+DHS+Classic+08X+setup"
+        aliases: ["Li Tianyang", "Tianyang"],
+        targetPath: "/#gear"
       }
     ];
-    // ===============================================================
 
     // Capture incoming UTM parameters for clean channel attribution
     const params = new URLSearchParams(window.location.search);
@@ -434,69 +418,130 @@
     const countEl = document.getElementById("resultCount");
     const inputEl = document.getElementById("searchInput");
 
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, ch => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[ch]);
+    }
+
+    function normalizeText(value) {
+      return String(value || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+    }
+
+    function normalizeCode(value) {
+      return normalizeText(value).trim().replace(/^#/, "");
+    }
+
     function getHashCode() {
       const fromQuery = params.get("code");
       const fromHash = window.location.hash.replace("#", "");
-      return (fromQuery || fromHash || "").trim().toLowerCase();
+      return normalizeCode(fromQuery || fromHash || "");
+    }
+
+    function matchesHash(item, activeCode) {
+      if (!activeCode) return false;
+      const code = normalizeCode(item.code);
+      return normalizeCode(item.id) === activeCode || code === activeCode || code.includes(activeCode);
+    }
+
+    function aliasTerms(item) {
+      const terms = [...(item.aliases || [])];
+      const rubbers = normalizeText(item.fh + " " + item.bh);
+      if (rubbers.includes("dignics 09c")) terms.push("D09C");
+      if (rubbers.includes("dignics 05")) terms.push("D05");
+      if (rubbers.includes("hurricane 3")) terms.push("H3", "H3N");
+      if (rubbers.includes("zyre-03")) terms.push("Zyre", "Z03");
+      if (rubbers.includes("hybrid k3 pro")) terms.push("K3 Pro");
+      if (rubbers.includes("helix platinum xh")) terms.push("Helix XH");
+      return terms;
+    }
+
+    function searchText(item) {
+      return normalizeText([
+        item.code,
+        item.code.replace("#", ""),
+        item.id,
+        item.player,
+        item.title,
+        item.blade,
+        item.fh,
+        item.bh,
+        ...aliasTerms(item)
+      ].join(" "));
+    }
+
+    function searchRank(item, q) {
+      const player = normalizeText([item.player, ...(item.aliases || [])].join(" "));
+      if (player.includes(q)) return 2;
+      const gear = normalizeText([item.blade, item.fh, item.bh, ...aliasTerms(item)].join(" "));
+      if (gear.includes(q)) return 1;
+      return 0;
     }
 
     function render(filterText = "") {
-      const q = filterText.trim().toLowerCase();
+      const q = normalizeText(filterText.trim());
       const activeCode = getHashCode();
 
-      const filtered = SETUPS.filter(item => {
-        if (!q) return true;
-        return [item.code, item.id, item.title, item.blade, item.fh, item.bh, item.note]
-          .join(" ")
-          .toLowerCase()
-          .includes(q);
-      });
+      const filtered = SETUPS
+        .filter(item => !q || searchText(item).includes(q))
+        .sort((a, b) => (q ? searchRank(b, q) - searchRank(a, q) : 0));
 
       countEl.textContent = q
         ? `${filtered.length} matching result${filtered.length === 1 ? "" : "s"}`
-        : `All Indexed Setups (${SETUPS.length} total)`;
+        : `All Setups (${SETUPS.length})`;
 
       if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="empty">No setups found for "${filterText}". Try another code or clear the search box.</div>`;
+        listEl.innerHTML = `<div class="empty">No setups found for &quot;${escapeHtml(filterText)}&quot;. Try another player, blade, rubber, or code.</div>`;
         return;
       }
 
       listEl.innerHTML = filtered.map(item => {
-        const isHit = activeCode && (
-          item.id.toLowerCase() === activeCode ||
-          item.code.toLowerCase().includes(activeCode)
-        );
+        const isHit = matchesHash(item, activeCode);
+        const shopUrl = buildTrackedUrl(item.targetPath, item.id);
         return `
-          <article class="card ${isHit ? "highlight" : ""}" id="${item.id}">
+          <article class="card ${isHit ? "highlight" : ""}" id="${escapeHtml(item.id)}" data-code="${escapeHtml(item.code)}">
             <div class="card-top">
-              <span class="code">${item.code}</span>
+              <span class="code">${escapeHtml(item.code)}</span>
             </div>
-            <h2 class="setup-title">${item.title}</h2>
-            <div class="specs">
-              <span class="spec-pill">Blade: ${item.blade}</span>
-              <span class="spec-pill">FH: ${item.fh}</span>
-              <span class="spec-pill">BH: ${item.bh}</span>
+            <h2 class="setup-title">${escapeHtml(item.player)} <span class="setup-title__suffix">— Reference Setup</span></h2>
+            <div class="gear">
+              <div class="gear-row"><span class="gear-label">Blade</span><span class="gear-value">${escapeHtml(item.blade)}</span></div>
+              <div class="gear-row"><span class="gear-label">FH</span><span class="gear-value">${escapeHtml(item.fh)}</span></div>
+              <div class="gear-row"><span class="gear-label">BH</span><span class="gear-value">${escapeHtml(item.bh)}</span></div>
             </div>
-            <p class="note">${item.note}</p>
-            <div class="actions">
-              <a class="btn btn-primary" href="${item.reviewUrl}" target="_blank" rel="noopener" aria-label="Search related videos on YouTube"><svg class="btn__yt" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0000"/><path d="M11.2 5.8v8.4l7.2-4.2z" fill="#fff"/></svg><span>Search related videos →</span></a>
-            </div>
+            <p class="note">${escapeHtml(item.note)}</p>
+            <a class="card-link" href="${shopUrl}" target="_blank" rel="noopener">Check price &amp; stock on MyGear.Top →</a>
           </article>
         `;
       }).join("");
     }
 
-    inputEl.addEventListener("input", e => render(e.target.value));
-    render();
-
-    // Auto-scroll to card if URL contains #042 or ?code=042
-    const initialCode = getHashCode();
-    if (initialCode) {
-      const target = document.getElementById(initialCode);
+    function scrollToActiveCode() {
+      const activeCode = getHashCode();
+      if (!activeCode) return;
+      const hit = SETUPS.find(item => matchesHash(item, activeCode));
+      if (!hit) return;
+      const target = document.getElementById(hit.id);
       if (target) {
         setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "center" }), 120);
       }
     }
+
+    inputEl.addEventListener("input", e => render(e.target.value));
+    window.addEventListener("hashchange", () => {
+      render(inputEl.value);
+      scrollToActiveCode();
+    });
+
+    render();
+    scrollToActiveCode();
   </script>
 </body>
 </html>
