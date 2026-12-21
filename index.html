@@ -285,6 +285,278 @@
     @media (max-width: 480px) {
       .quick-links { grid-template-columns: 1fr; }
     }
+
+    /* Racket Advice (Beta) */
+    .racket-advice {
+      margin-bottom: 24px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--card);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+    .ra-eyebrow {
+      display: inline-block;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+    .ra-title {
+      margin: 0 0 8px;
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .ra-lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .ra-lead a,
+    .ra-footnote a {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+    .ra-form { margin-top: 18px; }
+    .ra-form[hidden] { display: none; }
+    .ra-progress {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .ra-progress__track {
+      position: relative;
+      flex: 0 0 96px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .ra-progress__track i {
+      display: block;
+      width: 0;
+      height: 100%;
+      border-radius: 99px;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+    .ra-progress__text {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .ra-box {
+      padding: 16px 18px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #f8fafc;
+    }
+    .ra-screen[hidden] { display: none; }
+    .ra-screen:focus { outline: none; }
+    .ra-question {
+      display: block;
+      margin: 0 0 12px;
+      padding: 0;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .ra-select {
+      display: block;
+      width: 100%;
+      height: 48px;
+      margin: 0;
+      padding: 0 42px 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background-color: #fff;
+      background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .ra-select:focus {
+      border-color: var(--accent-hover);
+      outline: 2px solid #bfdbfe;
+      outline-offset: 1px;
+    }
+    .ra-option-notes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 16px;
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .ra-option-notes li { margin: 0; padding: 0; }
+    .ra-option-notes strong { color: #475569; font-weight: 600; }
+    .ra-box__foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .ra-back,
+    .ra-next {
+      padding: 0;
+      border: 0;
+      background: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .ra-back { color: var(--muted); }
+    .ra-next { margin-left: auto; color: var(--accent-hover); }
+    .ra-submit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 42px;
+      margin-left: auto;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ra-submit:hover { background: var(--accent-hover); }
+    .ra-submit[hidden],
+    .ra-next[hidden],
+    .ra-back[hidden] { display: none; }
+    .ra-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .ra-result {
+      margin-top: 18px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #f8fafc;
+    }
+    .ra-result[hidden] { display: none; }
+    .ra-result__badge {
+      display: inline-block;
+      margin-bottom: 6px;
+      color: var(--accent-hover);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .ra-result__title {
+      margin: 0 0 6px;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .ra-result__reason {
+      margin: 0 0 14px;
+      color: #475569;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .ra-rec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .ra-rec-item {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+    }
+    .ra-rec-item__label {
+      margin-bottom: 4px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .ra-rec-item__value {
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .ra-rec-item__note {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .ra-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .ra-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 10px 16px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .ra-btn-primary:hover { background: var(--accent-hover); }
+    .ra-btn-secondary,
+    .ra-btn-reset {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--accent-hover);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .ra-footnote {
+      margin: 16px 0 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    @media (max-width: 520px) {
+      .racket-advice { padding: 16px; }
+      .ra-title { font-size: 19px; }
+      .ra-box { padding: 14px; }
+      .ra-option-notes { grid-template-columns: 1fr; }
+      .ra-submit { margin-left: 0; }
+    }
   </style>
 </head>
 <body>
@@ -312,6 +584,106 @@
       <a class="quick-link" href="https://www.tabletennisdaily.com/forum/" target="_blank" rel="noopener">📚 Gear Reviews</a>
       <a class="quick-link" href="https://www.youtube.com/results?search_query=table+tennis+technique+tutorial" target="_blank" rel="noopener">🏓 Technique Guides</a>
     </div>
+
+    <section class="racket-advice" id="racket-advice">
+      <p class="ra-eyebrow">Racket Advice (Beta)</p>
+      <h2 class="ra-title">Table Tennis Blade &amp; Rubber Setup Finder</h2>
+      <p class="ra-lead">There is no single "best" racket—only the combination that reinforces your strengths and covers your weak spots. Answer 3 quick questions to find your ideal setup type. <a href="https://mygear.top/guide/blade-rubber-pairing/" target="_blank" rel="noopener">Read the full pairing guide →</a></p>
+
+      <form class="ra-form" id="ra-form" novalidate>
+        <div class="ra-progress">
+          <span class="ra-progress__track" aria-hidden="true"><i id="ra-progress-fill"></i></span>
+          <span class="ra-progress__text" id="ra-step-label" aria-live="polite">Question 1 of 3 · Your Skill Level</span>
+        </div>
+        <div class="ra-box">
+          <div class="ra-screen" data-step="level">
+            <label class="ra-question" for="ra-level">What is your skill level?</label>
+            <select class="ra-select" id="ra-level" name="level">
+              <option value="" disabled selected>Choose one…</option>
+              <option value="A">Beginner</option>
+              <option value="B">Developing</option>
+              <option value="C">Self-Taught</option>
+              <option value="D">Advanced</option>
+            </select>
+            <ul class="ra-option-notes">
+              <li><strong>Beginner:</strong> No formal training, slower rallies, mostly pushing/driving close to the table.</li>
+              <li><strong>Developing:</strong> Some structured training, decent strokes and tactics, building consistency.</li>
+              <li><strong>Self-Taught:</strong> Unorthodox/club player, lots of match experience, wins with placement &amp; touch.</li>
+              <li><strong>Advanced:</strong> Solid fundamentals, low unforced errors, comfortable in fast mid-distance rallies.</li>
+            </ul>
+          </div>
+
+          <div class="ra-screen" data-step="style" hidden>
+            <label class="ra-question" for="ra-style">What is your primary playing style?</label>
+            <select class="ra-select" id="ra-style" name="style">
+              <option value="" disabled selected>Choose one…</option>
+              <option value="loop">Loop + Attack</option>
+              <option value="attack">Attack + Loop</option>
+              <option value="hit">Pure Flat Hit / Block</option>
+              <option value="def">Defense / Chopper</option>
+            </select>
+            <ul class="ra-option-notes">
+              <li><strong>Loop + Attack:</strong> Mainly topspin loops, heavy spin, active acceleration on incoming balls.</li>
+              <li><strong>Attack + Loop:</strong> Flat hits &amp; blocks first, fast pace close to the table, occasional loops.</li>
+              <li><strong>Pure Flat Hit / Block:</strong> Minimal brushing/looping; attacks high balls and blocks/pushes low balls.</li>
+              <li><strong>Defense / Chopper:</strong> Rarely attacks; relies on blocking, chopping, placement, and opponent's pace.</li>
+            </ul>
+          </div>
+
+          <div class="ra-screen" data-step="focus" hidden>
+            <label class="ra-question" for="ra-focus">What do you want to enhance?</label>
+            <select class="ra-select" id="ra-focus" name="focus">
+              <option value="" disabled selected>Choose one…</option>
+              <option value="control">Control &amp; Consistency</option>
+              <option value="balance">All-Round Balance</option>
+              <option value="power">Speed &amp; Top-End Power</option>
+            </select>
+            <ul class="ra-option-notes">
+              <li><strong>Control &amp; Consistency:</strong> Better short game, easier spin generation, higher landing percentage.</li>
+              <li><strong>All-Round Balance:</strong> Smooth transition between control, spin, and attacking speed.</li>
+              <li><strong>Speed &amp; Top-End Power:</strong> Heavier shots, faster mid-distance counters, stronger finishing power.</li>
+            </ul>
+          </div>
+
+          <div class="ra-box__foot">
+            <button class="ra-back" type="button" hidden>Back</button>
+            <p class="ra-note" id="ra-note" aria-live="polite" hidden></p>
+            <button class="ra-next" type="button" hidden>Continue</button>
+            <button class="ra-submit" type="submit" hidden>Show my recommendation</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="ra-result" id="ra-result" hidden>
+        <span class="ra-result__badge">Recommended Setup Type</span>
+        <h3 class="ra-result__title" id="ra-res-title"></h3>
+        <p class="ra-result__reason" id="ra-res-reason"></p>
+        <div class="ra-rec-grid">
+          <div class="ra-rec-item">
+            <div class="ra-rec-item__label">Blade Type</div>
+            <div class="ra-rec-item__value" id="ra-res-blade"></div>
+            <div class="ra-rec-item__note" id="ra-res-blade-note"></div>
+          </div>
+          <div class="ra-rec-item">
+            <div class="ra-rec-item__label">Forehand (FH) Rubber</div>
+            <div class="ra-rec-item__value" id="ra-res-fh"></div>
+            <div class="ra-rec-item__note" id="ra-res-fh-note"></div>
+          </div>
+          <div class="ra-rec-item">
+            <div class="ra-rec-item__label">Backhand (BH) Rubber</div>
+            <div class="ra-rec-item__value" id="ra-res-bh"></div>
+            <div class="ra-rec-item__note" id="ra-res-bh-note"></div>
+          </div>
+        </div>
+        <div class="ra-actions">
+          <a class="ra-btn-primary" id="ra-res-link" href="https://mygear.top/catalog/" target="_blank" rel="noopener">Browse Matching Setups on MyGear →</a>
+          <a class="ra-btn-secondary" id="ra-advice-link" href="https://wa.me/8618627156285" target="_blank" rel="noopener">Recommend specific blades &amp; rubbers on WhatsApp →</a>
+          <button class="ra-btn-reset" type="button" id="ra-reset">Change answers</button>
+        </div>
+      </div>
+
+      <p class="ra-footnote">Need help picking specific equipment? Explore <a href="https://mygear.top/#gear" target="_blank" rel="noopener">Popular setups</a> or browse the <a href="https://mygear.top/catalog/" target="_blank" rel="noopener">Catalog</a>.</p>
+    </section>
 
     <div class="section-title" id="resultCount">All Indexed Setups</div>
     <div id="list"></div>
@@ -718,5 +1090,243 @@
     render();
     scrollToActiveCode();
   </script>
+
+  <script>
+  /* Racket Advice (Beta) — interactive setup finder */
+  (function () {
+    "use strict";
+    var root = document.querySelector(".racket-advice");
+    if (!root) return;
+    var form = root.querySelector("#ra-form");
+    if (!form) return;
+
+    var resultBox = root.querySelector("#ra-result");
+    var resTitle = root.querySelector("#ra-res-title");
+    var resReason = root.querySelector("#ra-res-reason");
+    var resBlade = root.querySelector("#ra-res-blade");
+    var resBladeNote = root.querySelector("#ra-res-blade-note");
+    var resFH = root.querySelector("#ra-res-fh");
+    var resFHNote = root.querySelector("#ra-res-fh-note");
+    var resBH = root.querySelector("#ra-res-bh");
+    var resBHNote = root.querySelector("#ra-res-bh-note");
+    var resAdvice = root.querySelector("#ra-advice-link");
+    var resetBtn = root.querySelector("#ra-reset");
+
+    var screens = Array.prototype.slice.call(form.querySelectorAll(".ra-screen"));
+    var back = form.querySelector(".ra-back");
+    var next = form.querySelector(".ra-next");
+    var submit = form.querySelector(".ra-submit");
+    var note = root.querySelector("#ra-note");
+    var label = root.querySelector("#ra-step-label");
+    var fill = root.querySelector("#ra-progress-fill");
+    var names = [
+      "Question 1 of 3 · Your Skill Level",
+      "Question 2 of 3 · Primary Playing Style",
+      "Question 3 of 3 · What Do You Want to Enhance?"
+    ];
+    var current = 0;
+    var timer = null;
+
+    var selects = {
+      level: form.querySelector('select[name="level"]'),
+      style: form.querySelector('select[name="style"]'),
+      focus: form.querySelector('select[name="focus"]')
+    };
+
+    function show(index) {
+      current = Math.max(0, Math.min(screens.length - 1, index));
+      screens.forEach(function (screen, i) {
+        screen.hidden = i !== current;
+      });
+      label.textContent = names[current];
+      fill.style.width = Math.round(((current + 1) / screens.length) * 100) + "%";
+      back.hidden = current === 0;
+      submit.hidden = current !== screens.length - 1;
+      var select = screens[current].querySelector(".ra-select");
+      next.hidden = !select || !select.value || current === screens.length - 1;
+      note.hidden = true;
+      screens[current].setAttribute("tabindex", "-1");
+      screens[current].focus({ preventScroll: true });
+    }
+
+    function scheduleAdvance() {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        if (current < screens.length - 1) show(current + 1);
+      }, 220);
+    }
+
+    form.addEventListener("change", function (event) {
+      var select = event.target;
+      if (!select.classList || !select.classList.contains("ra-select")) return;
+      if (!select.value) return;
+      scheduleAdvance();
+    });
+
+    back.addEventListener("click", function () {
+      clearTimeout(timer);
+      show(current - 1);
+    });
+
+    next.addEventListener("click", function () {
+      clearTimeout(timer);
+      show(current + 1);
+    });
+
+    function buildRecommendation(input) {
+      var level = input.level;
+      var style = input.style;
+      var focus = input.focus;
+
+      if (level === "A") {
+        return {
+          title: "Balanced Control Starter Setup",
+          reason: "At the beginner stage, blade speed matters less than touch and consistency. A forgiving all-wood blade helps you develop clean strokes and better ball placement before moving to carbon.",
+          blade: focus === "power" ? "7-Ply All-Wood" : "5-Ply All-Wood",
+          bladeNote: "Light, predictable feel with strong control.",
+          fh: "Tacky Inverted (Soft–Medium)",
+          fhNote: "Great for learning spin & controlling arcs.",
+          bh: "Grippy / Tensor Inverted (Soft–Medium)",
+          bhNote: "Easy blocks, pushes, and forgiving backhand drives."
+        };
+      }
+
+      if (style === "def") {
+        return {
+          title: "Modern Control / Defensive Setup",
+          reason: "Designed to absorb opponent power, maximize touch in the short game, and create disruptive variation.",
+          blade: focus === "power" ? "Inner Fiber (Control)" : "5-Ply All-Wood",
+          bladeNote: "Soft dwell time for chopping and blocking.",
+          fh: "Tacky Inverted (Medium)",
+          fhNote: "Heavy spin on chops and selective counter-loops.",
+          bh: "Long Pips / Short Pips",
+          bhNote: "Maximizes spin reversal and changes of pace."
+        };
+      }
+
+      if (style === "hit") {
+        return {
+          title: "Crisp Flat-Hit & Blocking Setup",
+          reason: "Prioritizes direct rebound speed, stable blocks, and effortless power on high balls close to the table.",
+          blade: focus === "control" ? "7-Ply All-Wood" : "Outer Fiber (ALC / Carbon)",
+          bladeNote: "Direct trajectory with minimal dwell lag.",
+          fh: "Grippy / Tensor Inverted (or Short Pips)",
+          fhNote: "Fast rebound and easy flat drives.",
+          bh: "Grippy / Tensor Inverted (Medium)",
+          bhNote: "Reliable passive blocking and crisp punches."
+        };
+      }
+
+      if (style === "attack") {
+        var useOuter = focus === "power" || (level === "D" && focus !== "control");
+        return {
+          title: "Fast Attack + Loop Setup",
+          reason: "Balances brisk close-to-table hitting speed with enough spin potential to open up against backspin.",
+          blade: useOuter ? "Outer Fiber (ALC / ZLC)" : "7-Ply All-Wood",
+          bladeNote: useOuter
+            ? "High top-end speed and crisp counter-blocks."
+            : "All-round pace with great placement control.",
+          fh: focus === "control"
+            ? "Tacky Inverted (Medium)"
+            : "Grippy / Tensor Inverted (Medium–Hard)",
+          fhNote: "Fast arc with solid blocking stability.",
+          bh: "Grippy / Tensor Inverted (Medium)",
+          bhNote: "Snappy backhand drives and active blocks."
+        };
+      }
+
+      var blade = "Inner Fiber (ALC)";
+      var bladeNote = "Wood-like touch on soft shots, strong kick on full loops.";
+      if (focus === "control") {
+        blade = level === "B" ? "5-Ply or 7-Ply All-Wood" : "Inner Fiber (Control)";
+        bladeNote = "Extra dwell time for high-consistency arcs.";
+      } else if (focus === "power" && (level === "D" || level === "C")) {
+        blade = "Outer Fiber (ALC / Viscaria-style)";
+        bladeNote = "Heavier ball quality and faster mid-distance rallies.";
+      }
+
+      return {
+        title: "Modern Loop + Attack Setup",
+        reason: "Built to reinforce heavy topspin generation, active acceleration, and reliable rally consistency.",
+        blade: blade,
+        bladeNote: bladeNote,
+        fh: focus === "power" ? "Tacky Inverted (Hard, 39°–40°)" : "Tacky Inverted (Medium–Hard)",
+        fhNote: "High spin ceiling with crisp loop arcs.",
+        bh: focus === "control" ? "Grippy Inverted (Soft–Medium)" : "Grippy / Hybrid Inverted (Medium)",
+        bhNote: "Easy opening loops, strong spin, and confident counters."
+      };
+    }
+
+    function renderResult(answers) {
+      var rec = buildRecommendation(answers);
+      resTitle.textContent = rec.title;
+      resReason.textContent = rec.reason;
+      resBlade.textContent = rec.blade;
+      resBladeNote.textContent = rec.bladeNote;
+      resFH.textContent = rec.fh;
+      resFHNote.textContent = rec.fhNote;
+      resBH.textContent = rec.bh;
+      resBHNote.textContent = rec.bhNote;
+      if (resAdvice) {
+        var levelOpt = selects.level.options[selects.level.selectedIndex];
+        var styleOpt = selects.style.options[selects.style.selectedIndex];
+        var focusOpt = selects.focus.options[selects.focus.selectedIndex];
+        var lines = [
+          "Hi, please recommend specific blades and rubbers for my table tennis setup.",
+          "",
+          "Setup Finder result: " + rec.title,
+          "Blade type: " + rec.blade,
+          "FH rubber: " + rec.fh,
+          "BH rubber: " + rec.bh,
+          "",
+          "Skill level: " + (levelOpt ? levelOpt.textContent : ""),
+          "Playing style: " + (styleOpt ? styleOpt.textContent : ""),
+          "Focus: " + (focusOpt ? focusOpt.textContent : ""),
+          "",
+          "Could you recommend specific blades/rubbers and a quote?"
+        ];
+        resAdvice.setAttribute(
+          "href",
+          "https://wa.me/8618627156285?text=" + encodeURIComponent(lines.join("\n"))
+        );
+      }
+      resultBox.hidden = false;
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      clearTimeout(timer);
+      var answers = {
+        level: selects.level.value,
+        style: selects.style.value,
+        focus: selects.focus.value
+      };
+      var missing = ["level", "style", "focus"].filter(function (key) {
+        return !answers[key];
+      });
+      if (missing.length) {
+        var index = missing[0] === "level" ? 0 : missing[0] === "style" ? 1 : 2;
+        show(index);
+        note.textContent = "Pick one answer on each question — then I can show your setup.";
+        note.hidden = false;
+        return;
+      }
+      form.hidden = true;
+      renderResult(answers);
+      resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        resultBox.hidden = true;
+        form.hidden = false;
+        show(0);
+      });
+    }
+
+    show(0);
+  })();
+  </script>
+
 </body>
 </html>
