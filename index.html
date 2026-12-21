@@ -251,6 +251,11 @@
       text-decoration: none;
       transition: background-color 0.15s;
     }
+    .btn__yt {
+      flex: none;
+      width: 18px;
+      height: 13px;
+    }
     .btn-primary {
       background: var(--accent);
       color: #fff;
@@ -713,7 +718,7 @@
         tags: ["pro"],
         estWeight: "~186g",
         sponge: "2.1mm / 44°",
-        targetPath: "/#gear"
+        reviewUrl: "https://www.youtube.com/results?search_query=Sora+Matsushima+Butterfly+Fan+Zhendong+ALC+setup"
       },
       {
         code: "#002",
@@ -730,7 +735,7 @@
         tags: ["pro"],
         estWeight: "~188g",
         sponge: "2.1mm / 39° Blue",
-        targetPath: "/#gear"
+        reviewUrl: "https://www.youtube.com/results?search_query=Wang+Chuqin+DHS+Q968+setup"
       },
       {
         code: "#003",
@@ -747,7 +752,7 @@
         tags: ["pro"],
         estWeight: "~188g",
         sponge: "2.1mm / Hard",
-        targetPath: "/#gear"
+        reviewUrl: "https://www.youtube.com/results?search_query=Tomokazu+Harimoto+Butterfly+Harimoto+Innerforce+Super+ALC+setup"
       },
       {
         code: "#004",
@@ -764,7 +769,7 @@
         tags: ["pro", "penhold", "vintage"],
         estWeight: "~184g",
         sponge: "2.1mm / 44°",
-        targetPath: "/#gear"
+        reviewUrl: "https://www.youtube.com/results?search_query=Dang+Qiu+Butterfly+Timo+Boll+ALC+setup"
       },
       {
         code: "#005",
@@ -781,7 +786,7 @@
         tags: ["pro"],
         estWeight: "~184g",
         sponge: "2.1mm / Hard",
-        targetPath: "/#gear"
+        reviewUrl: "https://www.youtube.com/results?search_query=Patrick+Franziska+Butterfly+Franziska+Innerforce+ZLC+setup"
       },
       {
         code: "#006",
@@ -798,7 +803,7 @@
         tags: ["pro", "penhold"],
         estWeight: "~181g",
         sponge: "2.0mm / 53°",
-        targetPath: "/#gear"
+        reviewUrl: "https://www.youtube.com/results?search_query=F%C3%A9lix+Lebrun+Tibhar+F%C3%A9lix+Lebrun+Hyper+Carbon+setup"
       },
       {
         code: "#007",
@@ -815,7 +820,7 @@
         tags: ["pro"],
         estWeight: "~187g",
         sponge: "2.1mm / Hard",
-        targetPath: "/#gear"
+        reviewUrl: "https://www.youtube.com/results?search_query=Lin+Yun-Ju+Butterfly+Viscaria+Super+ALC+setup"
       },
       {
         code: "#008",
@@ -832,7 +837,7 @@
         tags: ["pro"],
         estWeight: "~188g",
         sponge: "2.2mm / XH",
-        targetPath: "/#gear"
+        reviewUrl: "https://www.youtube.com/results?search_query=Truls+M%C3%B6reg%C3%A5rdh+STIGA+Cybershape+Carbon+setup"
       },
       {
         code: "#009",
@@ -849,7 +854,7 @@
         tags: ["pro"],
         estWeight: "~183g",
         sponge: "2.0mm / Max",
-        targetPath: "/#gear"
+        reviewUrl: "https://www.youtube.com/results?search_query=Hugo+Calderano+XIOM+Hugo+Hyper+Axylium+setup"
       },
       {
         code: "#010",
@@ -866,7 +871,7 @@
         tags: ["pro", "vintage"],
         estWeight: "~187g",
         sponge: "2.1mm / 39° Blue",
-        targetPath: "/#gear"
+        reviewUrl: "https://www.youtube.com/results?search_query=Lin+Shidong+Butterfly+Viscaria+Golden+setup"
       },
       {
         code: "#011",
@@ -883,7 +888,7 @@
         tags: ["pro"],
         estWeight: "~187g",
         sponge: "2.1mm / 39° Blue",
-        targetPath: "/#gear"
+        reviewUrl: "https://www.youtube.com/results?search_query=Fan+Zhendong+Butterfly+Fan+Zhendong+ALC+setup"
       },
       {
         code: "#012",
@@ -900,7 +905,7 @@
         tags: ["budget"],
         estWeight: "~185g",
         sponge: "2.1mm / 39° Blue",
-        targetPath: "/#gear"
+        reviewUrl: "https://www.youtube.com/results?search_query=Zhou+Qihao+Double+Fish+Zhou+Qihao+Project+Z+setup"
       },
       {
         code: "#013",
@@ -917,7 +922,7 @@
         tags: ["pro"],
         estWeight: "~183g",
         sponge: "2.1mm / 39° Blue",
-        targetPath: "/#gear"
+        reviewUrl: "https://www.youtube.com/results?search_query=Wen+Ruibo+Stiga+Luma+Hybrid+Carbon+setup"
       },
       {
         code: "#014",
@@ -934,7 +939,7 @@
         tags: ["budget", "vintage"],
         estWeight: "~180g",
         sponge: "2.1mm / 39°",
-        targetPath: "/#gear"
+        reviewUrl: "https://www.youtube.com/results?search_query=Li+Tianyang+DHS+Classic+08X+setup"
       }
     ];
     // ===============================================================
@@ -1034,7 +1039,6 @@
 
       listEl.innerHTML = filtered.map(item => {
         const isHit = matchesHash(item, activeCode);
-        const shopUrl = buildTrackedUrl(item.targetPath, item.id);
         return `
           <article class="card ${isHit ? "highlight" : ""}" id="${escapeHtml(item.id)}" data-code="${escapeHtml(item.code)}">
             <div class="card-top">
@@ -1050,9 +1054,8 @@
             ${renderTechSpecs(item)}
             <p class="note">${escapeHtml(item.note)}</p>
             <div class="actions">
-              <a class="btn btn-primary" href="${shopUrl}" target="_blank" rel="noopener">Check Stock &amp; Weight Selection →</a>
+              <a class="btn btn-primary" href="${item.reviewUrl}" target="_blank" rel="noopener" aria-label="Search related videos on YouTube"><svg class="btn__yt" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0000"/><path d="M11.2 5.8v8.4l7.2-4.2z" fill="#fff"/></svg><span>Search related videos →</span></a>
             </div>
-            <p class="assurance">Available with free pro assembly &amp; weight selection</p>
           </article>
         `;
       }).join("");
