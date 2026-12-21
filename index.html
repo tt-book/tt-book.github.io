@@ -303,6 +303,62 @@
       font-size: 12px;
       text-align: center;
     }
+    .media-trigger {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+    }
+    .card-media iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .level-tag {
+      flex: 0 1 auto;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      text-align: right;
+    }
+    .video-highlights {
+      display: grid;
+      gap: 5px;
+      margin: 0 0 14px;
+      padding: 0;
+      list-style: none;
+    }
+    .video-highlights li {
+      position: relative;
+      padding-left: 17px;
+      color: #475569;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .video-highlights li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent-hover);
+      font-weight: 700;
+    }
+    .card-disclaimer {
+      margin: 10px 0 0;
+      color: #94a3b8;
+      font-size: 10.5px;
+      line-height: 1.45;
+    }
     @media (max-width: 480px) {
       .quick-links { grid-template-columns: 1fr; }
       .video-title { font-size: 17px; }
@@ -347,19 +403,487 @@
     const TARGET_DOMAIN = "https://mygear.top";
 
     // ====== Add a new video entry here ======
-    // category: "player" | "gear" | "match"
+    // dimension: "player" | "gear" | "match"
     const VIDEOS = [
       {
-        code: "#001",
-        id: "dhs-h3-neo-stiga-cybershape",
-        category: "gear",
-        categoryLabel: "Gear Review",
-        title: "4K - DHS Hurricane 3 Neo on Stiga Penhold Cybershape",
-        channel: "Victor Moraga Table Tennis",
-        videoUrl: "https://youtu.be/5kIpEt5c7UA",
-        thumbnail: "5kIpEt5c7UA.jpg",
-        tags: ["DHS Hurricane 3 Neo", "Stiga Cybershape", "Penhold"],
-        description: "A 4K gear review of DHS Hurricane 3 Neo paired with a Stiga Cybershape penhold blade — see the rubber and blade combination in action on the table."
+        "index": 1,
+        "id": "ma-long-best-of-goat",
+        "dimension": "player",
+        "title": "Best of Ma Long: The Table Tennis GOAT",
+        "video_url": "http://www.youtube.com/watch?v=36zx34BlQF8",
+        "status": "embed",
+        "level_tag": "Advanced (USATT 1800+)",
+        "summary": "A World Table Tennis highlight collection showcasing Ma Long's signature footwork, forehand power, and tactical consistency across his career.",
+        "highlights": [
+          "Career-spanning Ma Long highlights",
+          "Signature forehand and footwork",
+          "Big-point composure"
+        ],
+        "disclaimer": "This page is a curated collection of table tennis resources and references. Not affiliated with any official brand."
+      },
+      {
+        "index": 2,
+        "id": "ma-long-world-number-one-tribute",
+        "dimension": "player",
+        "title": "Tribute to Ma Long — The World Number 1",
+        "video_url": "http://www.youtube.com/watch?v=bKNFRfYzEOI",
+        "status": "embed",
+        "level_tag": "All Levels",
+        "summary": "A World Table Tennis tribute celebrating Ma Long's rise to world No. 1 and the qualities that define his championship game.",
+        "highlights": [
+          "Career tribute montage",
+          "World No. 1 milestone focus",
+          "Championship mentality"
+        ],
+        "disclaimer": "This page is a curated collection of table tennis resources and references. Not affiliated with any official brand."
+      },
+      {
+        "index": 3,
+        "id": "ma-long-documentary-2020",
+        "dimension": "player",
+        "title": "Ma Long | Documentary 2020",
+        "video_url": "http://www.youtube.com/watch?v=-NpdSsID3Js",
+        "status": "external",
+        "level_tag": "All Levels",
+        "summary": "A 2020 documentary tracing Ma Long's career, training mindset, and major competitive milestones.",
+        "highlights": [
+          "Behind-the-scenes career look",
+          "Training and preparation insights",
+          "Major milestone recap"
+        ],
+        "disclaimer": "This page is a curated collection of table tennis resources and references. Not affiliated with any official brand."
+      },
+      {
+        "index": 4,
+        "id": "ma-long-chinese-documentary-2015",
+        "dimension": "player",
+        "title": "Ma Long — Chinese Documentary (2015)",
+        "video_url": "http://www.youtube.com/watch?v=zfaIXmjKQb8",
+        "status": "external",
+        "level_tag": "All Levels",
+        "summary": "A 2015 Chinese documentary offering a career-focused look at Ma Long's development and achievements.",
+        "highlights": [
+          "Early-career development story",
+          "Chinese-language documentary",
+          "Career achievement overview"
+        ],
+        "disclaimer": "This page is a curated collection of table tennis resources and references. Not affiliated with any official brand."
+      },
+      {
+        "index": 5,
+        "id": "paris-2024-rallies-player-movement",
+        "dimension": "player",
+        "title": "Paris 2024 Rallies: Player Movement & Timing",
+        "video_url": "http://www.youtube.com/watch?v=cKW-pp1pprg",
+        "status": "embed",
+        "level_tag": "Intermediate (USATT 1200–1800)",
+        "summary": "Olympic Games highlights of spectacular rallies from the Paris 2024 table tennis tournament, spotlighting player movement and timing.",
+        "highlights": [
+          "Fast-paced Olympic exchanges",
+          "Defensive recovery and footwork",
+          "Paris 2024 atmosphere"
+        ],
+        "disclaimer": "This page is a curated collection of table tennis resources and references. Not affiliated with any official brand."
+      },
+      {
+        "index": 6,
+        "id": "paris-2024-insane-winners-attack",
+        "dimension": "player",
+        "title": "Paris 2024 Insane Winners: Attacking Shot Selection",
+        "video_url": "http://www.youtube.com/watch?v=xKXglEpCPlM",
+        "status": "embed",
+        "level_tag": "Advanced (USATT 1800+)",
+        "summary": "A compilation of extraordinary winners from the Paris 2024 Olympic table tennis tournament, focusing on attacking shot selection and finishing power.",
+        "highlights": [
+          "Creative attacking angles",
+          "Forehand finishing power",
+          "Pressure-point winners"
+        ],
+        "disclaimer": "This page is a curated collection of table tennis resources and references. Not affiliated with any official brand."
+      },
+      {
+        "index": 7,
+        "id": "mens-rallies-paris-2024-player-study",
+        "dimension": "player",
+        "title": "10 Minutes of Insane Men's Rallies — Player Study",
+        "video_url": "http://www.youtube.com/watch?v=eI3Gc5FI1xI",
+        "status": "embed",
+        "level_tag": "Intermediate (USATT 1200–1800)",
+        "summary": "A ten-minute Olympic Games collection of relentless men's table tennis rallies from Paris 2024, useful for studying sustained rally play.",
+        "highlights": [
+          "Ten minutes of continuous rallies",
+          "Sustained topspin exchanges",
+          "Elite consistency and recovery"
+        ],
+        "disclaimer": "This page is a curated collection of table tennis resources and references. Not affiliated with any official brand."
+      },
+      {
+        "index": 8,
+        "id": "tt-goat-100-years",
+        "dimension": "player",
+        "title": "Who Is the TT GOAT? 100 Years of Table Tennis",
+        "video_url": "https://www.youtube.com/watch?v=GZCYLy8NRnY",
+        "status": "embed",
+        "level_tag": "All Levels",
+        "summary": "An ITTFWorld feature exploring the table tennis GOAT debate through a century of champions and defining achievements.",
+        "highlights": [
+          "GOAT debate across eras",
+          "Century of table tennis champions",
+          "Historic career comparisons"
+        ],
+        "disclaimer": "This page is a curated collection of table tennis resources and references. Not affiliated with any official brand."
+      },
+      {
+        "index": 9,
+        "id": "history-of-table-tennis",
+        "dimension": "player",
+        "title": "The Fascinating History of Table Tennis",
+        "video_url": "https://www.youtube.com/watch?v=E-0zDMg5JgQ",
+        "status": "embed",
+        "level_tag": "Beginner (USATT <1200)",
+        "summary": "A concise history of table tennis covering its origins, equipment evolution, and growth into a global sport.",
+        "highlights": [
+          "Origins and early evolution",
+          "Equipment and rule changes",
+          "Global growth of the sport"
+        ],
+        "disclaimer": "This page is a curated collection of table tennis resources and references. Not affiliated with any official brand."
+      },
+      {
+        "index": 10,
+        "id": "zhang-jike-artist-strokes",
+        "dimension": "player",
+        "title": "Zhang Jike's Artistic Stroke Play — Player Breakdown",
+        "video_url": "https://www.youtube.com/watch?v=JC_ZJBzGbLs",
+        "status": "embed",
+        "level_tag": "Advanced (USATT 1800+)",
+        "summary": "A Super Ping Pong classic match featuring Zhang Jike's artistic stroke play against Robert, presented as a showcase of creative shot-making.",
+        "highlights": [
+          "Creative Zhang Jike shot-making",
+          "Rally construction and touch",
+          "Classic match atmosphere"
+        ],
+        "disclaimer": "This page is a curated collection of table tennis resources and references. Not affiliated with any official brand."
+      },
+      {
+        "index": 11,
+        "id": "tibhar-infinity-mxp-vs-evolution-mxp",
+        "dimension": "gear",
+        "title": "Tibhar Infinity MX-P vs Evolution MX-P: Rubber Review",
+        "video_url": "http://www.youtube.com/watch?v=4wx3aDLRPxo",
+        "status": "embed",
+        "level_tag": "Intermediate (USATT 1200–1800)",
+        "summary": "Craig Bryant compares Tibhar Infinity MX-P and Tibhar Evolution MX-P rubbers in a detailed table tennis equipment review.",
+        "highlights": [
+          "Topsheet and sponge comparison",
+          "Spin versus control trade-offs",
+          "Player suitability guidance"
+        ],
+        "disclaimer": "This page is a curated collection of table tennis resources and references. Not affiliated with any official brand."
+      },
+      {
+        "index": 12,
+        "id": "doctor-karol-rubber-testing",
+        "dimension": "gear",
+        "title": "Table Tennis Rubber Testing: Finding the Perfect Sheet",
+        "video_url": "http://www.youtube.com/watch?v=lfiPgG9qwi4",
+        "status": "embed",
+        "level_tag": "Intermediate (USATT 1200–1800)",
+        "summary": "Doctor Karol tests a range of table tennis rubbers while searching for a personal ideal match, sharing impressions on feel and performance.",
+        "highlights": [
+          "Multiple rubbers tested",
+          "Feel and performance impressions",
+          "Personal-match selection process"
+        ],
+        "disclaimer": "This page is a curated collection of table tennis resources and references. Not affiliated with any official brand."
+      },
+      {
+        "index": 13,
+        "id": "dr-neubauer-viper-long-pips-matador",
+        "dimension": "gear",
+        "title": "Dr. Neubauer Viper Long Pips OX + Matador Texa Carbon Review",
+        "video_url": "http://www.youtube.com/watch?v=Dt-UR9JRDxQ",
+        "status": "embed",
+        "level_tag": "Advanced (USATT 1800+)",
+        "summary": "A ZERO-NET equipment test of Dr. Neubauer Viper long pips OX paired with the Matador Texa Carbon blade.",
+        "highlights": [
+          "Long pips OX behaviour",
+          "Disruptive spin and control",
+          "Carbon blade response"
+        ],
+        "disclaimer": "This page is a curated collection of table tennis resources and references. Not affiliated with any official brand."
+      },
+      {
+        "index": 14,
+        "id": "dr-neubauer-abs-2-pro-anti-spin",
+        "dimension": "gear",
+        "title": "Dr. Neubauer ABS 2 PRO: Anti-Spin Rubber Test",
+        "video_url": "http://www.youtube.com/watch?v=-mdY_ZLlTgk",
+        "status": "embed",
+        "level_tag": "Intermediate (USATT 1200–1800)",
+        "summary": "A Table Tennis Lover test of the Dr. Neubauer ABS 2 PRO anti-spin rubber, evaluating its control and disruptive effect.",
+        "highlights": [
+          "Anti-spin surface performance",
+          "Placement and control",
+          "Defensive play applications"
+        ],
+        "disclaimer": "This page is a curated collection of table tennis resources and references. Not affiliated with any official brand."
+      },
+      {
+        "index": 15,
+        "id": "how-to-glue-rubber-properly",
+        "dimension": "gear",
+        "title": "How to Glue Table Tennis Rubber Properly",
+        "video_url": "http://www.youtube.com/watch?v=R72ZESUvZxY",
+        "status": "embed",
+        "level_tag": "Beginner (USATT <1200)",
+        "summary": "Khoi Tran demonstrates a step-by-step method for gluing table tennis rubber properly.",
+        "highlights": [
+          "Step-by-step gluing process",
+          "Clean edge and alignment tips",
+          "Beginner-friendly technique"
+        ],
+        "disclaimer": "This page is a curated collection of table tennis resources and references. Not affiliated with any official brand."
+      },
+      {
+        "index": 16,
+        "id": "popular-rubbers-over-60",
+        "dimension": "gear",
+        "title": "15 Most Popular Table Tennis Rubbers for Players Over 60",
+        "video_url": "https://www.youtube.com/watch?v=2s9B3RdkDOE",
+        "status": "embed",
+        "level_tag": "All Levels",
+        "summary": "Spin Like Sifu rounds up 15 popular table tennis rubbers suited to players over 60, with a practical focus on control and ease of use.",
+        "highlights": [
+          "Fifteen rubber options",
+          "Control and comfort focus",
+          "Practical buying guide"
+        ],
+        "disclaimer": "This page is a curated collection of table tennis resources and references. Not affiliated with any official brand."
+      },
+      {
+        "index": 17,
+        "id": "focala-rotella-spira-hard-review",
+        "dimension": "gear",
+        "title": "Blade & Rubber Review: Focala, Rotella & Spira Hard",
+        "video_url": "https://www.youtube.com/watch?v=pZ1vm_tufz4",
+        "status": "embed",
+        "level_tag": "Intermediate (USATT 1200–1800)",
+        "summary": "A Korean table tennis equipment review of Focala, Rotella, and Spira Hard blades and rubbers with Yoo Nam-Kyu and Joo Sae-Hyuk.",
+        "highlights": [
+          "Blade and rubber pairing tests",
+          "Pro player commentary",
+          "Equipment feel and feedback"
+        ],
+        "disclaimer": "This page is a curated collection of table tennis resources and references. Not affiliated with any official brand."
+      },
+      {
+        "index": 18,
+        "id": "ma-long-goat-gear-tie-in",
+        "dimension": "gear",
+        "title": "Ma Long GOAT Highlights: Equipment Tie-In Watch",
+        "video_url": "http://www.youtube.com/watch?v=36zx34BlQF8",
+        "status": "embed",
+        "level_tag": "Advanced (USATT 1800+)",
+        "summary": "An equipment-focused revisit of Ma Long's GOAT highlight reel, using his signature forehand and footwork as a reference for blade-and-rubber feel.",
+        "highlights": [
+          "Forehand power and loop shape",
+          "Footwork-supported blade feel",
+          "Gear-study reference points"
+        ],
+        "disclaimer": "This page is a curated collection of table tennis resources and references. Not affiliated with any official brand."
+      },
+      {
+        "index": 19,
+        "id": "tibhar-mxp-head-to-head-equipment",
+        "dimension": "gear",
+        "title": "Tibhar MX-P Head-to-Head: Infinity vs Evolution Equipment Test",
+        "video_url": "http://www.youtube.com/watch?v=4wx3aDLRPxo",
+        "status": "embed",
+        "level_tag": "Intermediate (USATT 1200–1800)",
+        "summary": "A second-angle equipment comparison of Tibhar Infinity MX-P and Evolution MX-P for players choosing between the two versions.",
+        "highlights": [
+          "Direct Infinity vs Evolution test",
+          "Rubber construction differences",
+          "Which version fits which style"
+        ],
+        "disclaimer": "This page is a curated collection of table tennis resources and references. Not affiliated with any official brand."
+      },
+      {
+        "index": 20,
+        "id": "doctor-karol-rubber-testing-selection",
+        "dimension": "gear",
+        "title": "Rubber Testing Through an Equipment-Selection Lens",
+        "video_url": "http://www.youtube.com/watch?v=lfiPgG9qwi4",
+        "status": "embed",
+        "level_tag": "Intermediate (USATT 1200–1800)",
+        "summary": "Doctor Karol's rubber testing session viewed through an equipment-selection lens: matching sponge feel and control to personal preference.",
+        "highlights": [
+          "Sponge feel evaluation",
+          "Control versus speed notes",
+          "Selection framework for buyers"
+        ],
+        "disclaimer": "This page is a curated collection of table tennis resources and references. Not affiliated with any official brand."
+      },
+      {
+        "index": 21,
+        "id": "paris-2024-gold-medal-match",
+        "dimension": "match",
+        "title": "Full Gold Medal Match: Men's Table Tennis | Paris 2024",
+        "video_url": "http://www.youtube.com/watch?v=tSINU_6au8s",
+        "status": "embed",
+        "level_tag": "Advanced (USATT 1800+)",
+        "summary": "The full Olympic gold medal men's table tennis match from Paris 2024 between Sweden and China, capturing the complete team final.",
+        "highlights": [
+          "Complete Paris 2024 final",
+          "Sweden vs China matchup",
+          "Gold-medal match tension"
+        ],
+        "disclaimer": "This page is a curated collection of table tennis resources and references. Not affiliated with any official brand."
+      },
+      {
+        "index": 22,
+        "id": "ma-long-vs-alexis-lebrun-wtt-macao",
+        "dimension": "match",
+        "title": "Full Match: Ma Long vs Alexis Lebrun | WTT Macao 2023",
+        "video_url": "http://www.youtube.com/watch?v=G5v8llliB9w",
+        "status": "embed",
+        "level_tag": "Advanced (USATT 1800+)",
+        "summary": "Full match replay of Ma Long vs Alexis Lebrun from the WTT Macao 2023 men's singles semifinal.",
+        "highlights": [
+          "Ma Long vs Alexis Lebrun",
+          "WTT Macao 2023 semifinal",
+          "Full-rally tactical study"
+        ],
+        "disclaimer": "This page is a curated collection of table tennis resources and references. Not affiliated with any official brand."
+      },
+      {
+        "index": 23,
+        "id": "ma-long-vs-zhang-jike-german-open-2015",
+        "dimension": "match",
+        "title": "Full Match: Ma Long vs Zhang Jike | 2015 German Open Final",
+        "video_url": "http://www.youtube.com/watch?v=I5is8B3UBmo",
+        "status": "external",
+        "level_tag": "Advanced (USATT 1800+)",
+        "summary": "Full match replay from the 2015 German Open men's singles final between Ma Long and Zhang Jike.",
+        "highlights": [
+          "Ma Long vs Zhang Jike final",
+          "2015 German Open setting",
+          "Classic Chinese rivalry"
+        ],
+        "disclaimer": "This page is a curated collection of table tennis resources and references. Not affiliated with any official brand."
+      },
+      {
+        "index": 24,
+        "id": "greatest-match-of-all-time-tribute",
+        "dimension": "match",
+        "title": "Greatest Table Tennis Match of All Time? WTT Smashback",
+        "video_url": "https://www.youtube.com/watch?v=LDJYnfrUiCY",
+        "status": "embed",
+        "level_tag": "All Levels",
+        "summary": "A WTT Smashback feature revisiting a celebrated table tennis classic billed among the greatest matches of all time.",
+        "highlights": [
+          "WTT Smashback retrospective",
+          "Historic match highlights",
+          "All-time great debate"
+        ],
+        "disclaimer": "This page is a curated collection of table tennis resources and references. Not affiliated with any official brand."
+      },
+      {
+        "index": 25,
+        "id": "aruna-vs-felix-lebrun-wtt-chongqing",
+        "dimension": "match",
+        "title": "Full Match: Quadri Aruna vs Felix Lebrun | WTT Chongqing 2026",
+        "video_url": "https://www.youtube.com/watch?v=TWFWnPIGtLE",
+        "status": "embed",
+        "level_tag": "Advanced (USATT 1800+)",
+        "summary": "Full match from WTT Chongqing 2026 men's singles round of 32 between Quadri Aruna and Felix Lebrun.",
+        "highlights": [
+          "Aruna vs Felix Lebrun",
+          "WTT Chongqing 2026",
+          "Power versus speed contrast"
+        ],
+        "disclaimer": "This page is a curated collection of table tennis resources and references. Not affiliated with any official brand."
+      },
+      {
+        "index": 26,
+        "id": "zhang-jike-vs-robert-classic-match",
+        "dimension": "match",
+        "title": "Zhang Jike vs Robert — Classic Match Replay",
+        "video_url": "https://www.youtube.com/watch?v=JC_ZJBzGbLs",
+        "status": "embed",
+        "level_tag": "Advanced (USATT 1800+)",
+        "summary": "A classic match replay of Zhang Jike versus Robert, highlighting competitive rallies and shot construction.",
+        "highlights": [
+          "Competitive rally sequences",
+          "Zhang Jike versus Robert",
+          "Classic match replay"
+        ],
+        "disclaimer": "This page is a curated collection of table tennis resources and references. Not affiliated with any official brand."
+      },
+      {
+        "index": 27,
+        "id": "paris-2024-top-rallies-match-breakdown",
+        "dimension": "match",
+        "title": "Paris 2024 Top Rallies: Extended Match Breakdown",
+        "video_url": "http://www.youtube.com/watch?v=cKW-pp1pprg",
+        "status": "embed",
+        "level_tag": "Intermediate (USATT 1200–1800)",
+        "summary": "A match-focused look at the top rallies from Paris 2024, emphasizing extended exchanges and momentum swings across the Olympic tournament.",
+        "highlights": [
+          "Top Paris 2024 rallies",
+          "Momentum swings in matches",
+          "Extended exchange patterns"
+        ],
+        "disclaimer": "This page is a curated collection of table tennis resources and references. Not affiliated with any official brand."
+      },
+      {
+        "index": 28,
+        "id": "mens-rally-marathon-paris-2024-match",
+        "dimension": "match",
+        "title": "Paris 2024 Men's Rally Marathon: Extended Match Watch",
+        "video_url": "http://www.youtube.com/watch?v=eI3Gc5FI1xI",
+        "status": "embed",
+        "level_tag": "Intermediate (USATT 1200–1800)",
+        "summary": "An extended match watch of ten minutes of intense men's rallies from Paris 2024, ideal for studying rally patterns.",
+        "highlights": [
+          "Ten-minute rally marathon",
+          "Men's Olympic match intensity",
+          "Repeated rally patterns"
+        ],
+        "disclaimer": "This page is a curated collection of table tennis resources and references. Not affiliated with any official brand."
+      },
+      {
+        "index": 29,
+        "id": "paris-2024-winners-finishing-shots",
+        "dimension": "match",
+        "title": "Paris 2024 Insane Winners: Finishing Shot Breakdown",
+        "video_url": "http://www.youtube.com/watch?v=xKXglEpCPlM",
+        "status": "embed",
+        "level_tag": "Advanced (USATT 1800+)",
+        "summary": "A match-highlight breakdown of the most spectacular finishing winners from Paris 2024, focused on closing points.",
+        "highlights": [
+          "Spectacular finishers",
+          "Point-ending shot choices",
+          "Olympic closing-point pressure"
+        ],
+        "disclaimer": "This page is a curated collection of table tennis resources and references. Not affiliated with any official brand."
+      },
+      {
+        "index": 30,
+        "id": "ma-long-tribute-career-matches",
+        "dimension": "match",
+        "title": "Ma Long Tribute: Career-Defining Match Moments",
+        "video_url": "http://www.youtube.com/watch?v=bKNFRfYzEOI",
+        "status": "embed",
+        "level_tag": "All Levels",
+        "summary": "A match-oriented Ma Long tribute revisiting defining career moments and the competitive stages behind his World No. 1 legacy.",
+        "highlights": [
+          "Career-defining match moments",
+          "Ma Long competitive legacy",
+          "World No. 1 tribute angle"
+        ],
+        "disclaimer": "This page is a curated collection of table tennis resources and references. Not affiliated with any official brand."
       }
     ];
     // =========================================
@@ -397,6 +921,26 @@
       })[ch]);
     }
 
+    const DIMENSION_LABELS = {
+      player: "Player Profile",
+      gear: "Gear Review",
+      match: "Classic Match"
+    };
+
+    function codeOf(item) {
+      return "#" + String(item.index).padStart(3, "0");
+    }
+
+    function youtubeId(url) {
+      try {
+        const parsed = new URL(url);
+        if (parsed.hostname.indexOf("youtu.be") !== -1) return parsed.pathname.slice(1);
+        return parsed.searchParams.get("v") || "";
+      } catch (e) {
+        return "";
+      }
+    }
+
     function normalizeCode(value) {
       return String(value || "").trim().toLowerCase().replace(/^#/, "");
     }
@@ -409,14 +953,15 @@
 
     function matchesHash(item, activeCode) {
       if (!activeCode) return false;
-      const code = normalizeCode(item.code);
+      const code = normalizeCode(codeOf(item));
       return item.id.toLowerCase() === activeCode || code === activeCode || code.includes(activeCode);
     }
 
     function searchText(item) {
       return [
-        item.code, item.code.replace("#", ""), item.id, item.title, item.channel,
-        item.categoryLabel, item.category, ...(item.tags || []), item.description
+        codeOf(item), codeOf(item).replace("#", ""), item.id, item.title, item.dimension,
+        DIMENSION_LABELS[item.dimension] || "", item.level_tag, item.summary,
+        ...(item.highlights || [])
       ].join(" ").toLowerCase();
     }
 
@@ -425,8 +970,8 @@
       const activeCode = getHashCode();
 
       const filtered = VIDEOS.filter(item => {
-        const catOK = activeFilter === "all" || item.category === activeFilter;
-        if (!catOK) return false;
+        const dimOK = activeFilter === "all" || item.dimension === activeFilter;
+        if (!dimOK) return false;
         return !q || searchText(item).includes(q);
       });
 
@@ -444,28 +989,36 @@
 
       listEl.innerHTML = filtered.map(item => {
         const isHit = matchesHash(item, activeCode);
-        const tags = (item.tags || []).map(tag =>
-          `<span class="video-tag">${escapeHtml(tag)}</span>`
+        const code = codeOf(item);
+        const ytId = youtubeId(item.video_url);
+        const thumb = `thumbs/${encodeURIComponent(ytId)}.jpg`;
+        const dimLabel = DIMENSION_LABELS[item.dimension] || item.dimension;
+        const highlights = (item.highlights || []).map(h =>
+          `<li>${escapeHtml(h)}</li>`
         ).join("");
+        const mediaContent = `
+          <img src="${escapeHtml(thumb)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async">
+          <span class="media-badge">${escapeHtml(dimLabel)}</span>
+          <span class="play-button" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>`;
+        const media = item.status === "embed"
+          ? `<button type="button" class="media-trigger" data-embed="https://www.youtube.com/embed/${encodeURIComponent(ytId)}?autoplay=1&amp;rel=0" data-title="${escapeHtml(item.title)}" aria-label="Play video">${mediaContent}</button>`
+          : `<a class="media-trigger" href="${escapeHtml(item.video_url)}" target="_blank" rel="noopener" aria-label="Watch on YouTube">${mediaContent}</a>`;
         return `
-          <article class="card video-card${isHit ? " highlight" : ""}" id="${escapeHtml(item.id)}" data-code="${escapeHtml(item.code)}">
-            <a class="card-media" href="${escapeHtml(item.videoUrl)}" target="_blank" rel="noopener" aria-label="Watch on YouTube">
-              <img src="${escapeHtml(item.thumbnail)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async">
-              <span class="media-badge">${escapeHtml(item.categoryLabel)}</span>
-              <span class="play-button" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-            </a>
+          <article class="card video-card${isHit ? " highlight" : ""}" id="${escapeHtml(item.id)}" data-code="${code}">
+            <div class="card-media">${media}</div>
             <div class="card-body">
               <div class="card-top">
-                <span class="code">${escapeHtml(item.code)}</span>
-                <span class="channel">${escapeHtml(item.channel)}</span>
+                <span class="code">${code}</span>
+                <span class="level-tag">${escapeHtml(item.level_tag)}</span>
               </div>
               <h2 class="video-title">${escapeHtml(item.title)}</h2>
-              <div class="video-tags">${tags}</div>
-              <p class="video-desc">${escapeHtml(item.description)}</p>
-              <a class="btn" href="${escapeHtml(item.videoUrl)}" target="_blank" rel="noopener" aria-label="Watch on YouTube">
+              <p class="video-desc">${escapeHtml(item.summary)}</p>
+              <ul class="video-highlights">${highlights}</ul>
+              <a class="btn" href="${escapeHtml(item.video_url)}" target="_blank" rel="noopener" aria-label="Watch on YouTube">
                 <svg class="btn__yt" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0000"/><path d="M11.2 5.8v8.4l7.2-4.2z" fill="#fff"/></svg>
                 <span>Watch on YouTube →</span>
               </a>
+              <p class="card-disclaimer">${escapeHtml(item.disclaimer)}</p>
             </div>
           </article>
         `;
@@ -499,6 +1052,21 @@
     window.addEventListener("hashchange", () => {
       render(inputEl.value);
       scrollToActiveCode();
+    });
+
+    listEl.addEventListener("click", e => {
+      const trigger = e.target.closest(".media-trigger[data-embed]");
+      if (!trigger) return;
+      const wrap = trigger.closest(".card-media");
+      if (!wrap) return;
+      const iframe = document.createElement("iframe");
+      iframe.src = trigger.getAttribute("data-embed");
+      iframe.title = trigger.getAttribute("data-title") || "YouTube video";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.allowFullscreen = true;
+      iframe.loading = "lazy";
+      wrap.appendChild(iframe);
+      trigger.remove();
     });
 
     render();
