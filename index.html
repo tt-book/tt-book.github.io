@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- Keep this buffer page out of search engines to protect the main domain -->
   <meta name="robots" content="noindex, nofollow" />
-  <title>Community Racket Index · Table Tennis Setup Lookup</title>
+  <title>Table Tennis Video Index · Gear, Players &amp; Matches</title>
   <style>
     :root {
       --bg: #f6f7f9;
@@ -33,17 +33,15 @@
       margin: 0 auto;
       padding: 28px 16px 60px;
     }
-    header {
-      margin-bottom: 20px;
-    }
+    header { margin-bottom: 20px; }
     .badge {
       display: inline-block;
-      font-size: 12px;
-      color: var(--muted);
-      background: #e2e8f0;
+      margin-bottom: 10px;
       padding: 3px 10px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      background: #e2e8f0;
+      color: var(--muted);
+      font-size: 12px;
     }
     h1 {
       margin: 0 0 6px;
@@ -52,8 +50,8 @@
     }
     .subtitle {
       margin: 0;
-      font-size: 14px;
       color: var(--muted);
+      font-size: 14px;
     }
     .search-box {
       position: sticky;
@@ -64,17 +62,17 @@
     .search-box input {
       width: 100%;
       padding: 12px 16px;
-      font-size: 15px;
       border: 1px solid var(--border);
       border-radius: 12px;
       background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
       outline: none;
       transition: border-color 0.2s;
     }
-    .search-box input:focus {
-      border-color: var(--accent-hover);
-    }
+    .search-box input:focus { border-color: var(--accent-hover); }
     .filter-chips {
       display: flex;
       gap: 8px;
@@ -118,15 +116,15 @@
     }
     .quick-link {
       display: block;
-      text-align: center;
       padding: 10px 8px;
-      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      text-decoration: none;
+      background: var(--card);
       color: var(--text);
       font-size: 13px;
       font-weight: 600;
+      text-align: center;
+      text-decoration: none;
       transition: all 0.15s;
     }
     .quick-link:hover {
@@ -134,183 +132,201 @@
       color: var(--accent-hover);
     }
     .section-title {
+      margin: 20px 0 10px;
+      color: var(--muted);
       font-size: 13px;
       font-weight: 600;
-      color: var(--muted);
-      margin: 20px 0 10px;
-      text-transform: uppercase;
       letter-spacing: 0.04em;
+      text-transform: uppercase;
     }
-    .card {
-      background: var(--card);
+    .video-card {
+      margin-bottom: 18px;
+      overflow: hidden;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 12px;
-      transition: all 0.2s;
+      border-radius: 16px;
+      background: var(--card);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
     }
-    .card.highlight {
-      background: var(--highlight);
+    .video-card:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+      transform: translateY(-2px);
+    }
+    .video-card.highlight {
       border-color: var(--highlight-border);
+      background: var(--highlight);
       box-shadow: 0 6px 18px rgba(234, 179, 8, 0.16);
     }
+    .card-media {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      background: #111827;
+    }
+    .card-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .video-card:hover .card-media img { transform: scale(1.03); }
+    .media-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      backdrop-filter: blur(4px);
+    }
+    .play-button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: rgba(255, 0, 0, 0.92);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      transform: translate(-50%, -50%);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .card-media:hover .play-button {
+      background: #ff0000;
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+    .play-button svg {
+      width: 20px;
+      height: 20px;
+      margin-left: 3px;
+      fill: #fff;
+    }
+    .card-body { padding: 16px; }
     .card-top {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      justify-content: space-between;
       gap: 8px;
+      margin-bottom: 10px;
     }
     .code {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 13px;
       font-weight: 700;
-      background: var(--accent);
-      color: #fff;
-      padding: 2px 8px;
-      border-radius: 6px;
     }
-    .setup-title {
-      margin: 0 0 8px;
-      font-size: 17px;
-      font-weight: 700;
-    }
-    .meta-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 0 0 10px;
-    }
-    .meta-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      padding: 2px 8px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: #f8fafc;
-      color: #475569;
-      font-size: 11px;
-      line-height: 1.35;
-      white-space: nowrap;
-    }
-    .meta-tag__k {
-      color: #64748b;
-      font-weight: 600;
-    }
-    .specs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-    .spec-pill {
-      font-size: 12px;
-      background: var(--tag-bg);
-      padding: 3px 8px;
-      border-radius: 6px;
-      color: #334155;
-      overflow-wrap: anywhere;
-    }
-    .tech-specs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px 14px;
-      margin: 0 0 12px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
+    .channel {
+      overflow: hidden;
       color: var(--muted);
       font-size: 12px;
-      line-height: 1.5;
+      font-weight: 500;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
-    .tech-spec strong {
-      color: #475569;
-      font-weight: 600;
+    .video-title {
+      margin: 0 0 10px;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.35;
     }
-    .note {
-      margin: 0 0 12px;
-      font-size: 13px;
-      color: #475569;
-    }
-    .actions {
+    .video-tags {
       display: flex;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .video-tag {
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--tag-bg);
+      color: #334155;
+      font-size: 12px;
+    }
+    .video-desc {
+      margin: 0 0 14px;
+      color: #475569;
+      font-size: 13px;
+      line-height: 1.6;
     }
     .btn {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      flex: 1;
+      gap: 7px;
       width: 100%;
       padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
       font-size: 14px;
       font-weight: 700;
       text-align: center;
-      border-radius: 10px;
       text-decoration: none;
       transition: background-color 0.15s;
     }
+    .btn:hover { background: var(--accent-hover); }
     .btn__yt {
       flex: none;
       width: 18px;
       height: 13px;
     }
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-    }
-    .btn-primary:hover {
-      background: var(--accent-hover);
-    }
-    .assurance {
-      margin: 8px 0 0;
-      color: #94a3b8;
-      font-size: 11.5px;
-      line-height: 1.45;
-      text-align: center;
-    }
     .empty {
-      text-align: center;
       padding: 36px 16px;
-      color: var(--muted);
-      font-size: 14px;
-      background: var(--card);
       border: 1px dashed var(--border);
       border-radius: 12px;
+      background: var(--card);
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
     }
     footer {
       margin-top: 36px;
       padding-top: 16px;
       border-top: 1px solid var(--border);
-      font-size: 12px;
       color: var(--muted);
+      font-size: 12px;
       text-align: center;
     }
     @media (max-width: 480px) {
       .quick-links { grid-template-columns: 1fr; }
+      .video-title { font-size: 17px; }
+      .play-button { width: 50px; height: 50px; }
     }
-
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div class="badge">Community Curated Index · Unofficial Reference</div>
-      <h1>Table Tennis Setup &amp; Code Lookup</h1>
-      <p class="subtitle">Enter a setup number (e.g. <code>#001</code>), player, or blade/rubber name to view full specs and links.</p>
+      <h1>Table Tennis Video Index</h1>
+      <p class="subtitle">Star player profiles, popular gear reviews, and classic match replays. Search by title, player, gear, or code (e.g. <code>#001</code>).</p>
     </header>
 
     <div class="search-box">
-      <input id="searchInput" type="search" placeholder="Search player / blade / rubber (e.g. Fan Zhendong, Viscaria, D09C)..." autocomplete="off" />
+      <input id="searchInput" type="search" placeholder="Search player / gear / match / #001..." autocomplete="off" />
     </div>
 
-    <div class="filter-chips" id="filterChips" role="group" aria-label="Filter setups">
+    <div class="filter-chips" id="filterChips" role="group" aria-label="Filter videos by category">
       <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">All</button>
-      <button type="button" class="chip" data-filter="budget" aria-pressed="false">Budget ($)</button>
-      <button type="button" class="chip" data-filter="pro" aria-pressed="false">Pro Setups</button>
-      <button type="button" class="chip" data-filter="vintage" aria-pressed="false">Vintage Blades</button>
-      <button type="button" class="chip" data-filter="penhold" aria-pressed="false">Penhold (CS)</button>
+      <button type="button" class="chip" data-filter="player" aria-pressed="false">Player Profiles</button>
+      <button type="button" class="chip" data-filter="gear" aria-pressed="false">Gear Reviews</button>
+      <button type="button" class="chip" data-filter="match" aria-pressed="false">Classic Matches</button>
     </div>
 
     <div class="quick-links">
@@ -319,7 +335,7 @@
       <a class="quick-link" href="https://www.youtube.com/results?search_query=table+tennis+technique+tutorial" target="_blank" rel="noopener">💬 Technique Exchange</a>
     </div>
 
-    <div class="section-title" id="resultCount">All Indexed Setups</div>
+    <div class="section-title" id="resultCount">All Videos</div>
     <div id="list"></div>
 
     <footer>
@@ -328,250 +344,25 @@
   </div>
 
   <script>
-    // ====== Add a new entry here whenever you post a new clip ======
-    const TARGET_DOMAIN = "https://mygear.top"; // Your main storefront domain
+    const TARGET_DOMAIN = "https://mygear.top";
 
-    const SETUPS = [
+    // ====== Add a new video entry here ======
+    // category: "player" | "gear" | "match"
+    const VIDEOS = [
       {
         code: "#001",
-        id: "sora-matsushima",
-        title: "Sora Matsushima's setup",
-        blade: "Butterfly Fan Zhendong ALC",
-        fh: "Butterfly Dignics 09C",
-        bh: "Butterfly ZYRE-03",
-        note: "Tacky, high-spin forehand with a crisp, fast backhand on an outer-ALC blade — built for close-to-mid-table looping and quick counter-attacks.",
-        level: "Advanced",
-        style: "Close-Table Loop",
-        budget: "$$",
-        category: "pro",
-        tags: ["pro"],
-        estWeight: "~186g",
-        sponge: "2.1mm / 44°",
-        reviewUrl: "https://www.youtube.com/results?search_query=Sora+Matsushima+Butterfly+Fan+Zhendong+ALC+setup"
-      },
-      {
-        code: "#002",
-        id: "wang-chuqin",
-        title: "Wang Chuqin's setup",
-        blade: "DHS Q968",
-        fh: "DHS Hurricane 3 National",
-        bh: "DHS Hurricane 8",
-        note: "Sticky, heavy-spin forehand and a livelier, easier backhand on an inner-carbon blade — suited to controlled looping, short-game control, and backhand blocks and counters.",
-        level: "Advanced",
-        style: "Balanced Offense",
-        budget: "$$$",
-        category: "pro",
-        tags: ["pro"],
-        estWeight: "~188g",
-        sponge: "2.1mm / 39° Blue",
-        reviewUrl: "https://www.youtube.com/results?search_query=Wang+Chuqin+DHS+Q968+setup"
-      },
-      {
-        code: "#003",
-        id: "tomokazu-harimoto",
-        title: "Tomokazu Harimoto's setup",
-        blade: "Butterfly Harimoto Innerforce Super ALC",
-        fh: "Butterfly ZYRE-03",
-        bh: "Butterfly ZYRE-03",
-        note: "A hard, high-tension setup on an inner-carbon blade — linear power that opens up on full swings, ideal for high-spin drives and fast two-wing attacks.",
-        level: "Advanced",
-        style: "Close-Table Attack",
-        budget: "$$$",
-        category: "pro",
-        tags: ["pro"],
-        estWeight: "~188g",
-        sponge: "2.1mm / Hard",
-        reviewUrl: "https://www.youtube.com/results?search_query=Tomokazu+Harimoto+Butterfly+Harimoto+Innerforce+Super+ALC+setup"
-      },
-      {
-        code: "#004",
-        id: "dang-qiu",
-        title: "Dang Qiu's setup",
-        blade: "Butterfly Timo Boll ALC",
-        fh: "Butterfly Dignics 09C",
-        bh: "Butterfly Dignics 09C",
-        note: "Grippy hybrid rubber on both wings of a penhold blade — strong spin on serve and opening loop, with a direct reverse-backhand attack suited to close-table play.",
-        level: "Advanced",
-        style: "Penhold Counter",
-        budget: "$$",
-        category: "penhold",
-        tags: ["pro", "penhold", "vintage"],
-        estWeight: "~184g",
-        sponge: "2.1mm / 44°",
-        reviewUrl: "https://www.youtube.com/results?search_query=Dang+Qiu+Butterfly+Timo+Boll+ALC+setup"
-      },
-      {
-        code: "#005",
-        id: "patrick-franziska",
-        title: "Patrick Franziska's setup",
-        blade: "Butterfly Franziska Innerforce ZLC",
-        fh: "Butterfly ZYRE-03",
-        bh: "Butterfly Dignics 09C",
-        note: "Fast, hard-sponge forehand and a tacky high-tension backhand on a soft-feeling ZLC blade — made for powerful first-ball attacks and stable backhand counters.",
-        level: "Advanced",
-        style: "Balanced Offense",
-        budget: "$$$",
-        category: "pro",
-        tags: ["pro"],
-        estWeight: "~184g",
-        sponge: "2.1mm / Hard",
-        reviewUrl: "https://www.youtube.com/results?search_query=Patrick+Franziska+Butterfly+Franziska+Innerforce+ZLC+setup"
-      },
-      {
-        code: "#006",
-        id: "felix-lebrun",
-        title: "Félix Lebrun's setup",
-        blade: "Tibhar Félix Lebrun Hyper Carbon",
-        fh: "Tibhar Hybrid K3 Pro",
-        bh: "Tibhar Hybrid K3 Pro",
-        note: "Hybrid grip and power on both wings of a fast penhold blade — quick serve-and-attack play with a dominant reverse backhand near the table.",
-        level: "Advanced",
-        style: "Penhold Fast Attack",
-        budget: "$$",
-        category: "penhold",
-        tags: ["pro", "penhold"],
-        estWeight: "~181g",
-        sponge: "2.0mm / 53°",
-        reviewUrl: "https://www.youtube.com/results?search_query=F%C3%A9lix+Lebrun+Tibhar+F%C3%A9lix+Lebrun+Hyper+Carbon+setup"
-      },
-      {
-        code: "#007",
-        id: "lin-yun-ju",
-        title: "Lin Yun-Ju's setup",
-        blade: "Butterfly Viscaria Super ALC",
-        fh: "Butterfly ZYRE-03",
-        bh: "Butterfly Dignics 05",
-        note: "Hard, fast forehand paired with a clean, elastic backhand on a firm outer-carbon blade — built for backhand countering and rapid two-wing rallies.",
-        level: "Advanced",
-        style: "Two-Wing Counter",
-        budget: "$$$",
-        category: "pro",
-        tags: ["pro"],
-        estWeight: "~187g",
-        sponge: "2.1mm / Hard",
-        reviewUrl: "https://www.youtube.com/results?search_query=Lin+Yun-Ju+Butterfly+Viscaria+Super+ALC+setup"
-      },
-      {
-        code: "#008",
-        id: "truls-moregardh",
-        title: "Truls Möregårdh's setup",
-        blade: "STIGA Cybershape Carbon",
-        fh: "STIGA Helix Platinum XH",
-        bh: "STIGA Helix Platinum XH",
-        note: "Extra-hard, high-tension rubber on both sides of a stiff carbon blade — direct, high-speed attacking with strong spin and flat, aggressive counter-hitting.",
-        level: "Advanced",
-        style: "Aggressive Attack",
-        budget: "$$$",
-        category: "pro",
-        tags: ["pro"],
-        estWeight: "~188g",
-        sponge: "2.2mm / XH",
-        reviewUrl: "https://www.youtube.com/results?search_query=Truls+M%C3%B6reg%C3%A5rdh+STIGA+Cybershape+Carbon+setup"
-      },
-      {
-        code: "#009",
-        id: "hugo-calderano",
-        title: "Hugo Calderano's setup",
-        blade: "XIOM Hugo Hyper Axylium",
-        fh: "Joola Trinity Charged",
-        bh: "Joola Trinity Dynamic",
-        note: "Powerful, spin-driven forehand combined with a faster, more direct backhand — suited to mid-distance rallies, high-arc topspins, and explosive attacks.",
-        level: "Advanced",
-        style: "Mid-Distance Power",
-        budget: "$$$",
-        category: "pro",
-        tags: ["pro"],
-        estWeight: "~183g",
-        sponge: "2.0mm / Max",
-        reviewUrl: "https://www.youtube.com/results?search_query=Hugo+Calderano+XIOM+Hugo+Hyper+Axylium+setup"
-      },
-      {
-        code: "#010",
-        id: "lin-shidong",
-        title: "Lin Shidong's setup",
-        blade: "Butterfly Viscaria Golden",
-        fh: "DHS Hurricane 3 Neo",
-        bh: "Butterfly Dignics 09C",
-        note: "Tacky Chinese forehand with a mildly tacky hybrid backhand on an outer-ALC blade — spin-loaded openings, short-game control, and quick backhand counters.",
-        level: "Advanced",
-        style: "Spin & Control",
-        budget: "$$",
-        category: "vintage",
-        tags: ["pro", "vintage"],
-        estWeight: "~187g",
-        sponge: "2.1mm / 39° Blue",
-        reviewUrl: "https://www.youtube.com/results?search_query=Lin+Shidong+Butterfly+Viscaria+Golden+setup"
-      },
-      {
-        code: "#011",
-        id: "fan-zhendong",
-        title: "Fan Zhendong's setup",
-        blade: "Butterfly Fan Zhendong ALC",
-        fh: "DHS Hurricane 3 National",
-        bh: "Butterfly Dignics 09C",
-        note: "Heavy-spin tacky forehand and a stable, fast hybrid backhand on an outer-ALC blade — made for controlled attacks from all distances.",
-        level: "Advanced",
-        style: "Balanced Offense",
-        budget: "$$",
-        category: "pro",
-        tags: ["pro"],
-        estWeight: "~187g",
-        sponge: "2.1mm / 39° Blue",
-        reviewUrl: "https://www.youtube.com/results?search_query=Fan+Zhendong+Butterfly+Fan+Zhendong+ALC+setup"
-      },
-      {
-        code: "#012",
-        id: "zhou-qihao",
-        title: "Zhou Qihao's setup",
-        blade: "Double Fish Zhou Qihao Project Z",
-        fh: "DHS Neo Hurricane 3 National",
-        bh: "Butterfly Dignics 09C",
-        note: "Tacky, high-spin forehand and a tacky hybrid backhand on a balanced all-round blade — suited to loop-to-attack play with strong backhand stability.",
-        level: "All Levels",
-        style: "Loop & Attack",
-        budget: "$",
-        category: "budget",
-        tags: ["budget"],
-        estWeight: "~185g",
-        sponge: "2.1mm / 39° Blue",
-        reviewUrl: "https://www.youtube.com/results?search_query=Zhou+Qihao+Double+Fish+Zhou+Qihao+Project+Z+setup"
-      },
-      {
-        code: "#013",
-        id: "wen-ruibo",
-        title: "Wen Ruibo's setup",
-        blade: "Stiga Luma Hybrid Carbon",
-        fh: "DHS Neo Hurricane 3 National",
-        bh: "Stiga DNA Hybrid XH",
-        note: "Sticky, controlled forehand and a firm, grippy backhand on a fast hybrid-carbon blade — good for spinny opening loops followed by quick close-to-mid-table attacks.",
-        level: "Intermediate",
-        style: "Two-Wing Offense",
-        budget: "$$",
-        category: "pro",
-        tags: ["pro"],
-        estWeight: "~183g",
-        sponge: "2.1mm / 39° Blue",
-        reviewUrl: "https://www.youtube.com/results?search_query=Wen+Ruibo+Stiga+Luma+Hybrid+Carbon+setup"
-      },
-      {
-        code: "#014",
-        id: "li-tianyang",
-        title: "Li Tianyang's setup",
-        blade: "DHS Classic 08X",
-        fh: "DHS Neo Hurricane 3 National",
-        bh: "Friendship 729 802-40",
-        note: "Tacky, high-spin forehand paired with short-pimple backhand for flat, fast hitting — built for forehand-dominant looping and close-table attacking.",
-        level: "Intermediate",
-        style: "Forehand Attack",
-        budget: "$",
-        category: "budget",
-        tags: ["budget", "vintage"],
-        estWeight: "~180g",
-        sponge: "2.1mm / 39°",
-        reviewUrl: "https://www.youtube.com/results?search_query=Li+Tianyang+DHS+Classic+08X+setup"
+        id: "dhs-h3-neo-stiga-cybershape",
+        category: "gear",
+        categoryLabel: "Gear Review",
+        title: "4K - DHS Hurricane 3 Neo on Stiga Penhold Cybershape",
+        channel: "Victor Moraga Table Tennis",
+        videoUrl: "https://youtu.be/5kIpEt5c7UA",
+        thumbnail: "5kIpEt5c7UA.jpg",
+        tags: ["DHS Hurricane 3 Neo", "Stiga Cybershape", "Penhold"],
+        description: "A 4K gear review of DHS Hurricane 3 Neo paired with a Stiga Cybershape penhold blade — see the rubber and blade combination in action on the table."
       }
     ];
-    // ===============================================================
+    // =========================================
 
     // Capture incoming UTM parameters for clean channel attribution
     const params = new URLSearchParams(window.location.search);
@@ -584,13 +375,10 @@
       url.searchParams.set("utm_source", incomingSource);
       url.searchParams.set("utm_medium", incomingMedium);
       url.searchParams.set("utm_campaign", incomingCampaign);
-      if (contentCode) {
-        url.searchParams.set("utm_content", contentCode);
-      }
+      if (contentCode) url.searchParams.set("utm_content", contentCode);
       return url.toString();
     }
 
-    // Attach UTM parameters to the top price hub link
     document.getElementById("priceHubLink").href = buildTrackedUrl("/", "hub_top_btn");
 
     const listEl = document.getElementById("list");
@@ -625,65 +413,59 @@
       return item.id.toLowerCase() === activeCode || code === activeCode || code.includes(activeCode);
     }
 
-    function renderMetaTags(item) {
-      const tags = [];
-      if (item.level) tags.push(`<span class="meta-tag"><span class="meta-tag__k">Level:</span> ${escapeHtml(item.level)}</span>`);
-      if (item.style) tags.push(`<span class="meta-tag"><span class="meta-tag__k">Style:</span> ${escapeHtml(item.style)}</span>`);
-      if (item.budget) tags.push(`<span class="meta-tag"><span class="meta-tag__k">Budget:</span> ${escapeHtml(item.budget)}</span>`);
-      return tags.length ? `<div class="meta-tags">${tags.join("")}</div>` : "";
-    }
-
-    function renderTechSpecs(item) {
-      const specs = [];
-      if (item.estWeight) specs.push(`<span class="tech-spec"><strong>Est. Weight:</strong> ${escapeHtml(item.estWeight)}</span>`);
-      if (item.sponge) specs.push(`<span class="tech-spec"><strong>Sponge / Thickness:</strong> ${escapeHtml(item.sponge)}</span>`);
-      return specs.length ? `<div class="tech-specs">${specs.join("")}</div>` : "";
+    function searchText(item) {
+      return [
+        item.code, item.code.replace("#", ""), item.id, item.title, item.channel,
+        item.categoryLabel, item.category, ...(item.tags || []), item.description
+      ].join(" ").toLowerCase();
     }
 
     function render(filterText = "") {
       const q = filterText.trim().toLowerCase();
       const activeCode = getHashCode();
 
-      const filtered = SETUPS.filter(item => {
-        const tagOK = activeFilter === "all" || (item.tags || []).includes(activeFilter);
-        if (!tagOK) return false;
-        if (!q) return true;
-        return [
-          item.code, item.id, item.title, item.blade, item.fh, item.bh, item.note,
-          item.level, item.style, item.budget, ...(item.tags || [])
-        ].join(" ").toLowerCase().includes(q);
+      const filtered = VIDEOS.filter(item => {
+        const catOK = activeFilter === "all" || item.category === activeFilter;
+        if (!catOK) return false;
+        return !q || searchText(item).includes(q);
       });
 
       countEl.textContent = (q || activeFilter !== "all")
         ? `${filtered.length} matching result${filtered.length === 1 ? "" : "s"}`
-        : `All Indexed Setups (${SETUPS.length} total)`;
+        : `All Videos (${VIDEOS.length} total)`;
 
       if (filtered.length === 0) {
         const message = q
-          ? `No setups found for "${escapeHtml(filterText)}". Try another code or clear the search box.`
-          : "No setups match this filter yet.";
+          ? `No videos found for "${escapeHtml(filterText)}". Try another player, gear name, or code.`
+          : "No videos in this category yet.";
         listEl.innerHTML = `<div class="empty">${message}</div>`;
         return;
       }
 
       listEl.innerHTML = filtered.map(item => {
         const isHit = matchesHash(item, activeCode);
+        const tags = (item.tags || []).map(tag =>
+          `<span class="video-tag">${escapeHtml(tag)}</span>`
+        ).join("");
         return `
-          <article class="card ${isHit ? "highlight" : ""}" id="${escapeHtml(item.id)}" data-code="${escapeHtml(item.code)}">
-            <div class="card-top">
-              <span class="code">${escapeHtml(item.code)}</span>
-            </div>
-            <h2 class="setup-title">${escapeHtml(item.title)}</h2>
-            ${renderMetaTags(item)}
-            <div class="specs">
-              <span class="spec-pill">Blade: ${escapeHtml(item.blade)}</span>
-              <span class="spec-pill">FH: ${escapeHtml(item.fh)}</span>
-              <span class="spec-pill">BH: ${escapeHtml(item.bh)}</span>
-            </div>
-            ${renderTechSpecs(item)}
-            <p class="note">${escapeHtml(item.note)}</p>
-            <div class="actions">
-              <a class="btn btn-primary" href="${item.reviewUrl}" target="_blank" rel="noopener" aria-label="Search related videos on YouTube"><svg class="btn__yt" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0000"/><path d="M11.2 5.8v8.4l7.2-4.2z" fill="#fff"/></svg><span>Search related videos →</span></a>
+          <article class="card video-card${isHit ? " highlight" : ""}" id="${escapeHtml(item.id)}" data-code="${escapeHtml(item.code)}">
+            <a class="card-media" href="${escapeHtml(item.videoUrl)}" target="_blank" rel="noopener" aria-label="Watch on YouTube">
+              <img src="${escapeHtml(item.thumbnail)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async">
+              <span class="media-badge">${escapeHtml(item.categoryLabel)}</span>
+              <span class="play-button" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            </a>
+            <div class="card-body">
+              <div class="card-top">
+                <span class="code">${escapeHtml(item.code)}</span>
+                <span class="channel">${escapeHtml(item.channel)}</span>
+              </div>
+              <h2 class="video-title">${escapeHtml(item.title)}</h2>
+              <div class="video-tags">${tags}</div>
+              <p class="video-desc">${escapeHtml(item.description)}</p>
+              <a class="btn" href="${escapeHtml(item.videoUrl)}" target="_blank" rel="noopener" aria-label="Watch on YouTube">
+                <svg class="btn__yt" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0000"/><path d="M11.2 5.8v8.4l7.2-4.2z" fill="#fff"/></svg>
+                <span>Watch on YouTube →</span>
+              </a>
             </div>
           </article>
         `;
@@ -693,7 +475,7 @@
     function scrollToActiveCode() {
       const activeCode = getHashCode();
       if (!activeCode) return;
-      const hit = SETUPS.find(item => matchesHash(item, activeCode));
+      const hit = VIDEOS.find(item => matchesHash(item, activeCode));
       if (!hit) return;
       const target = document.getElementById(hit.id);
       if (target) {
@@ -722,7 +504,5 @@
     render();
     scrollToActiveCode();
   </script>
-
-
 </body>
 </html>
