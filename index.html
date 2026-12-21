@@ -216,19 +216,9 @@
     .card-top {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 8px;
       margin-bottom: 10px;
-    }
-    .code {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: var(--accent);
-      color: #fff;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13px;
-      font-weight: 700;
     }
     .channel {
       overflow: hidden;
@@ -371,11 +361,11 @@
     <header>
       <div class="badge">Community Curated Index · Unofficial Reference</div>
       <h1>Table Tennis Video Index</h1>
-      <p class="subtitle">Star player profiles, popular gear reviews, and classic match replays. Search by title, player, gear, or code (e.g. <code>#001</code>).</p>
+      <p class="subtitle">Star player profiles, popular gear reviews, and classic match replays. Search by title, player, gear, or match.</p>
     </header>
 
     <div class="search-box">
-      <input id="searchInput" type="search" placeholder="Search player / gear / match / #001..." autocomplete="off" />
+      <input id="searchInput" type="search" placeholder="Search player / gear / match..." autocomplete="off" />
     </div>
 
     <div class="filter-chips" id="filterChips" role="group" aria-label="Filter videos by category">
@@ -927,10 +917,6 @@
       match: "Classic Match"
     };
 
-    function codeOf(item) {
-      return "#" + String(item.index).padStart(3, "0");
-    }
-
     function youtubeId(url) {
       try {
         const parsed = new URL(url);
@@ -953,13 +939,12 @@
 
     function matchesHash(item, activeCode) {
       if (!activeCode) return false;
-      const code = normalizeCode(codeOf(item));
-      return item.id.toLowerCase() === activeCode || code === activeCode || code.includes(activeCode);
+      return item.id.toLowerCase() === activeCode;
     }
 
     function searchText(item) {
       return [
-        codeOf(item), codeOf(item).replace("#", ""), item.id, item.title, item.dimension,
+        item.id, item.title, item.dimension,
         DIMENSION_LABELS[item.dimension] || "", item.level_tag, item.summary,
         ...(item.highlights || [])
       ].join(" ").toLowerCase();
@@ -981,7 +966,7 @@
 
       if (filtered.length === 0) {
         const message = q
-          ? `No videos found for "${escapeHtml(filterText)}". Try another player, gear name, or code.`
+          ? `No videos found for "${escapeHtml(filterText)}". Try another player, gear name, or title.`
           : "No videos in this category yet.";
         listEl.innerHTML = `<div class="empty">${message}</div>`;
         return;
@@ -989,7 +974,6 @@
 
       listEl.innerHTML = filtered.map(item => {
         const isHit = matchesHash(item, activeCode);
-        const code = codeOf(item);
         const ytId = youtubeId(item.video_url);
         const thumb = `thumbs/${encodeURIComponent(ytId)}.jpg`;
         const dimLabel = DIMENSION_LABELS[item.dimension] || item.dimension;
@@ -1004,11 +988,10 @@
           ? `<button type="button" class="media-trigger" data-embed="https://www.youtube.com/embed/${encodeURIComponent(ytId)}?autoplay=1&amp;rel=0" data-title="${escapeHtml(item.title)}" aria-label="Play video">${mediaContent}</button>`
           : `<a class="media-trigger" href="${escapeHtml(item.video_url)}" target="_blank" rel="noopener" aria-label="Watch on YouTube">${mediaContent}</a>`;
         return `
-          <article class="card video-card${isHit ? " highlight" : ""}" id="${escapeHtml(item.id)}" data-code="${code}">
+          <article class="card video-card${isHit ? " highlight" : ""}" id="${escapeHtml(item.id)}">
             <div class="card-media">${media}</div>
             <div class="card-body">
               <div class="card-top">
-                <span class="code">${code}</span>
                 <span class="level-tag">${escapeHtml(item.level_tag)}</span>
               </div>
               <h2 class="video-title">${escapeHtml(item.title)}</h2>
