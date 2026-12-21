@@ -5,7 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- Keep this buffer page out of search engines to protect the main domain -->
   <meta name="robots" content="noindex, nofollow" />
-  <title>Table Tennis Video Index · Gear, Players &amp; Matches</title>
+  <title>TT Book | Players, Gear &amp; Classic Table Tennis Matches</title>
+  <meta name="description" content="TT Book is a curated video index of table tennis players, gear reviews, and classic matches — star profiles, equipment tests, and full match replays." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="TT Book" />
+  <meta property="og:url" content="https://tt-book.github.io/" />
+  <meta property="og:title" content="TT Book | Players, Gear &amp; Classic Table Tennis Matches" />
+  <meta property="og:description" content="TT Book is a curated video index of table tennis players, gear reviews, and classic matches — star profiles, equipment tests, and full match replays." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="TT Book | Players, Gear &amp; Classic Table Tennis Matches" />
+  <meta name="twitter:description" content="TT Book is a curated video index of table tennis players, gear reviews, and classic matches — star profiles, equipment tests, and full match replays." />
   <style>
     :root {
       --bg: #f6f7f9;
@@ -47,6 +56,13 @@
       margin: 0 0 6px;
       font-size: 22px;
       font-weight: 700;
+    }
+    .brand-slogan {
+      margin: 0 0 6px;
+      color: var(--accent);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
     }
     .subtitle {
       margin: 0;
@@ -293,6 +309,11 @@
       font-size: 12px;
       text-align: center;
     }
+    .footer-brand {
+      margin-bottom: 4px;
+      color: var(--text);
+      font-weight: 600;
+    }
     .media-trigger {
       position: absolute;
       inset: 0;
@@ -360,8 +381,9 @@
   <div class="container">
     <header>
       <div class="badge">Community Curated Index · Unofficial Reference</div>
-      <h1>Table Tennis Video Index</h1>
-      <p class="subtitle">Star player profiles, popular gear reviews, and classic match replays. Search by title, player, gear, or match.</p>
+      <h1>TT Book</h1>
+      <p class="brand-slogan">TT Book: Players, gear, and classic rallies.</p>
+      <p class="subtitle">Table Tennis Video Index — star player profiles, popular gear reviews, and classic match replays. Search by title, player, gear, or match.</p>
     </header>
 
     <div class="search-box">
@@ -385,7 +407,8 @@
     <div id="list"></div>
 
     <footer>
-      This page is a curated collection of table tennis resources and references. Not affiliated with any official brand.
+      <div class="footer-brand">© 2026 TT Book</div>
+      <div class="footer-disclaimer">This page is a curated collection of table tennis resources and references. Not affiliated with any official brand.</div>
     </footer>
   </div>
 
@@ -394,7 +417,13 @@
 
     // ====== Add a new video entry here ======
     // dimension: "player" | "gear" | "match"
-    const VIDEOS = [
+    const DATA = {
+      "meta": {
+        "brand": "TT Book",
+        "slogan": "TT Book: Players, gear, and classic rallies.",
+        "dimensions": ["Players", "Gear", "Matches"]
+      },
+      "videos": [
       {
         "index": 1,
         "id": "ma-long-best-of-goat",
@@ -875,7 +904,9 @@
         ],
         "disclaimer": "This page is a curated collection of table tennis resources and references. Not affiliated with any official brand."
       }
-    ];
+      ]
+    };
+    const VIDEOS = DATA.videos;
     // =========================================
 
     // Capture incoming UTM parameters for clean channel attribution
